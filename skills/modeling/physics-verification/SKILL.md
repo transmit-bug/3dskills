@@ -45,7 +45,7 @@ Every verification-plan row declares its `method` from the report schema (`kerne
 - Every physical claim in the sheet or brief has a method, evidence record, assumptions, margin/factor of safety, and cross-check status.
 - Simulation and prototype evidence include inputs, boundaries, convergence/uncertainty, and correlation/deviations.
 - Unverified assumptions and missing data are in the risk/open-question register; safety-critical claims are gated on qualified human approval.
-- Report `method` values match the sheet verification plan.
+- For formal work, report `method` values match the sheet verification plan; informal work records the method in the brief/task record and produces a report only when formal evidence is claimed.
 
 ## Reference
 

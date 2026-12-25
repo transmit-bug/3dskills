@@ -34,7 +34,7 @@ Per-repo context the modeling skills read. Edit this file directly when the tool
 - Process / material / build envelope: `<process, material, envelope, surface/finish | not-applicable>`
 - Deliverable contract: `<drawing / BOM / annotations / export settings / units/frame/naming; read-back requirement (geometric or structural) | not-applicable>`
 - Verifier command: `./verify-model.sh` (or existing check command above)
-- Verifier CLI overrides: `--model`, `--out-dir`, `--report` (or documented equivalents; required when fixture runs would overwrite green evidence)
+- Verifier CLI overrides: `--model`, `--out-dir`, `--report` (or documented equivalents)
 - Report path: `output/report.json`
 - Renders directory: `output/renders/`
 - Render views: `quad`, `iso` (or profile-required views)

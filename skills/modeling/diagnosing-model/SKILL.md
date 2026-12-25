@@ -94,7 +94,7 @@ If a correct verifier check or fixture seam exists:
 3. Watch the check pass; re-run the original (un-minimised) scenario.
 4. Record the regression where it belongs: in a formal verification plan, add the check with its threshold source; otherwise keep a regression script, fixture, or task note recording the command and the observation that must fail. Do not invent a verifier or threshold.
 
-If no correct seam exists, say so; record the gap as a finding. Restoring a value or feature that the engineering sheet already specifies needs no sheet revision; changing a dimension, tolerance, interface, or verification threshold in a signed sheet requires an **engineering sheet revision** with the user's approval. In informal work, record the changed decision in the brief or task note. If the root cause is a kernel limitation or reference contradiction, record it as a `limitation`/open question and fix it in the kernel skill or reference evidence—not by hacking the model.
+If no correct seam exists, say so; record the gap as a finding. Restoring a value or feature that the engineering sheet already specifies needs no sheet revision; changing a dimension, tolerance, interface, or verification threshold in a signed sheet follows the revision rule in [ENGINEERING-SHEET-FORMAT.md](../engineering-sheet/ENGINEERING-SHEET-FORMAT.md) with the user's approval. In informal work, record the changed decision in the brief or task note. If the root cause is a kernel limitation or reference contradiction, record it as a `limitation`/open question and fix it in the kernel skill or reference evidence—not by hacking the model.
 
 ## Phase 6: Cleanup
 

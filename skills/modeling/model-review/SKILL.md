@@ -21,7 +21,7 @@ Whatever the user names is the scope: a slice, a delivery package, a build direc
 - Modeling config (`docs/agents/modeling.md`), engineering sheet, report (`output/report.json`), renders, truth artifacts, model source, the reference index, and any delivery record.
 - For a legacy workspace, note the baseline from model intake instead of a diff.
 
-If the scope is unclear, ask; if the user is away, review the latest PASS report and its sheet revision.
+If the scope is unclear, ask; if the user is away, review the latest PASS report and its sheet revision when they exist, otherwise review the current files.
 
 ### 2. Identify the sheet and standards sources
 

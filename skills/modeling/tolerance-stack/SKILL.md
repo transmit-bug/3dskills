@@ -59,7 +59,7 @@ Prefer these terms; the project's established domain vocabulary wins when it is 
 - Every CTQ has a datum frame, contributor list with sources, method (worst-case/RSS/Monte Carlo), result, margin, and resulting sheet threshold.
 - Thermal/deflection/coating/measurement uncertainty contributors are included or explicitly excluded with justification.
 - Each CTQ has an inspectability method with uncertainty or a recorded limitation.
-- Open questions are raised for missing tolerances/process data and the sheet is updated with the derived rules.
+- Open questions are raised for missing tolerances/process data; derived rules are recorded in the sheet for formal work or the brief/task record for informal work, and in the report when formal.
 
 ## Reference
 

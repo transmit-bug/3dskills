@@ -61,7 +61,7 @@ Side effects happen inline:
 - Rejected candidate with a load-bearing reason → offer to record an ADR.
 - Explored alternatives → call `model-design` for vocabulary and decision framing.
 
-The output of the session is a **decision**, not a diff. The next step for the user is `/engineering-sheet` (as a revision when a formal sheet exists, or as a brief update) or `/build-verify` through the normal slices; record any threshold change as a sheet revision when a formal sheet exists.
+The output of the session is a **decision**, not a diff. The next step for the user is `/engineering-sheet` (as a revision when a formal sheet exists, or as a brief update) or `/build-verify` through the normal slices; when a formal sheet exists, governed-value changes follow the revision rule in [ENGINEERING-SHEET-FORMAT.md](../engineering-sheet/ENGINEERING-SHEET-FORMAT.md).
 
 ## Done when
 

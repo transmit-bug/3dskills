@@ -15,7 +15,7 @@ You invoke this by typing `/build-verify`, and the agent won't reach for it on i
 
 ## The loop
 
-A slice is one feature, part, or interface taken to acceptance, not all sketches first. Informal loops name the command, render, script, or review that shows failure, fix the failing geometry or parameters, and record the evidence. Formal loops read the report's check id, expected vs actual, and location; lowering a sheet threshold is a revision, not a fix; on PASS the truth artifact must rebuild from the documented command and the renders plus report must exist at their configured paths. Manual or unsupported checks are recorded honestly, not counted as kernel passes. A stubborn failure follows the [diagnosing-model](./diagnosing-model.md) gate: no hypothesis until a command already goes red on the symptom.
+A slice is one feature, part, interface, or explainable result taken to acceptance, not all sketches first. Informal loops name the command, render, script, or review that shows failure, fix the failing geometry, parameters, or explanation, and record the evidence; explanation or teaching slices need no kernel source. Formal loops read the report's check id, expected vs actual, and location; lowering a sheet threshold is a revision, not a fix; on PASS the truth artifact must rebuild from the documented command and the renders plus report must exist at their configured paths. Manual or unsupported checks are recorded honestly, not counted as kernel passes. A stubborn failure follows the [diagnosing-model](./diagnosing-model.md) gate: no hypothesis until a command already goes red on the symptom.
 
 ## It's working if
 

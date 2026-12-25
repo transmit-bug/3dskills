@@ -61,7 +61,8 @@ After confirmation, write missing docs only when the repo's workflow needs track
 
 ## Done when
 
-- The user confirmed the writes (or explicitly authorized defaults/automation, recorded), and `docs/agents/modeling.md` records the shared context: existing sources, build/check commands, reference locations, and units; formal fields are filled only when formal verification is needed.
+- **Unconfirmed stop:** findings presented, nothing written, and a confirmation request pending. This is a complete run; do not keep pushing toward writes.
+- When the user confirmed the writes (or explicitly authorized defaults/automation, recorded), `docs/agents/modeling.md` records the shared context: existing sources, build/check commands, reference locations, and units; formal fields are filled only when formal verification is needed.
 - If formal verification was requested, a reused or created verifier has produced a report and renders, went red on a seeded defect without overwriting green evidence, and passes on the default source; its profile and limitations are recorded.
 - Project config docs were written only when the workflow needed them; reference files were not copied or reorganized without a reason.
 - The user is told what was written and the next skill for their situation (`/engineering-sheet` for a brief or formal sheet, `/build-verify` to start building, or `/ask-3d`).

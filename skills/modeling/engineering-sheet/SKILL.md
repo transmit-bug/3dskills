@@ -34,7 +34,7 @@ Signing a formal sheet is a human act. The agent drafts and challenges, the huma
 ## Done when
 
 - **Brief:** the record names intent, acceptance, key parameters with sources, open questions, and simplifications; it is not signed and no formal PASS is claimed.
-- **Formal sheet:** the sheet exists at the resolved location and follows the format; every dimension has provenance and a resolving source; `derived` values name formula and inputs; `assumed` values link an open question; every dimension/requirement is covered by a verification-plan row or marked informational/unverified; every row has a check id, threshold, threshold source that asserts every numeric clause, and a `method` matching how the value was obtained; applicable profile/process checks and the deliverable contract are present or explicitly recorded `N/A — <reason>` / excluded with an open question; critical characteristics and physical claims have the evidence their conditions require; one-way-door and safety/regulatory approvals are named humans or explicitly pending; the user confirmed and signed, or a trial authorization is recorded with pending sign-off; the sheet is not left in draft for a formal build to start against.
+- **Formal sheet:** the sheet exists at the resolved location, is signed or trial-authorized, and satisfies every rule in [ENGINEERING-SHEET-FORMAT.md](./ENGINEERING-SHEET-FORMAT.md) (provenance, coverage, threshold sources, methods, applicability, evidence, approvals, revision history); the user confirmed sign-off or a trial authorization is recorded; open questions are resolved or explicitly accepted; the sheet is not left in draft for a formal build to start against.
 
 ## Reference
 

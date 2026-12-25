@@ -18,7 +18,7 @@ Every formal deliverable names its drawing/annotation/GD&T, BOM, export format/u
 
 ## It's working if
 
-- When it applies, the process/profile is recorded, mandatory checks are in the sheet verification plan with threshold source and method or explicitly excluded with a question, and the deliverable contract and read-back are specified and executed.
+- When it applies, the process/profile is recorded (modeling config or formal sheet; brief or task note for informal work), mandatory checks are in the sheet verification plan for formal work or the brief/task note for informal work, and any formal deliverable contract and read-back are specified and executed.
 - One-way doors have named human approval.
 - When it does not apply, `N/A — <reason>` is recorded and no DFM check is invented.
 

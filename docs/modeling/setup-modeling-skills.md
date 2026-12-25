@@ -17,7 +17,7 @@ You invoke this by typing `/setup-modeling-skills`, and the agent won't reach fo
 
 ## It's working if
 
-- The user confirmed the writes, or explicitly authorized defaults/automation and that authorization is recorded; an unattended run stops after presenting findings.
+- The user confirmed the writes, or explicitly authorized defaults/automation and that authorization is recorded; an unattended run stops after presenting findings and is a complete run with a pending confirmation request.
 - `docs/agents/modeling.md` records existing sources, commands, reference locations, and units; formal fields are filled only when needed.
 - If formal verification was requested, a reused or created verifier has produced a report and renders, went red on a seeded defect without overwriting green evidence, and passes on the default source.
 - No verifier, reference copy, or config doc was created without a reason and confirmation.

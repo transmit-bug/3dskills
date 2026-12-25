@@ -19,7 +19,7 @@ This router only points. User-invoked skills are entered by the user typing `/na
 ## The main flow: idea → artifact
 
 1. **Start from what exists.** Use the existing model source, build/render commands, and kernel skill. When references are messy or scattered, `/ref-intake` indexes them in place; when starting from legacy or as-built geometry, `/model-intake` records an inventory or measured baseline. Research, prototype, and grilling skills settle open questions. No setup is required before modeling.
-2. **Commit the target with `/engineering-sheet`.** By default it records a short, non-blocking **design brief**: intent, sources, key parameters, open questions, and the declared acceptance. When the work needs formal acceptance (manufacturing, production, safety or regulatory, signed handoff, or a deterministic PASS claim), the same skill produces the full engineering sheet. A human signs it, or an explicit trial authorization is recorded with pending sign-off. Pull `/tolerance-stack`, `/manufacturing-checks`, `/physics-verification`, and `/model-design` only where their conditions hold; otherwise omit them or record `N/A — <reason>`.
+2. **Commit the target with `/engineering-sheet`.** By default it records a short, non-blocking **design brief**: intent, sources, key parameters, open questions, and the declared acceptance. When the work needs formal acceptance (manufacturing, production, safety or regulatory, signed handoff, or a deterministic PASS claim), the same skill produces the full engineering sheet. A human signs it, or an explicit trial authorization is recorded with pending sign-off. Pull `tolerance-stack`, `manufacturing-checks`, `physics-verification`, and `model-design` only where their conditions hold; otherwise omit them or record `N/A — <reason>`.
 3. **Build and verify with `/build-verify`.** For informal work, iterate with the project's existing commands, renders, scripts, or human acceptance, without claiming formal PASS. When formal verification is claimed, take one vertical slice at a time through the deterministic verifier loop: report plus renders, fix, rerun until PASS. `model-verification` holds the formal report/check/kernel-adapter rules; when a build fails hard, `diagnosing-model` refuses hypotheses until a tight red-capable loop exists.
 4. **Physical validation when reality must decide.** When a physical question cannot be settled by kernel or simulation, `/prototype-validation` plans and records the sample and measurements; in informal work it plans against the brief or task acceptance.
 5. **Review and hand off.** `/model-review` gives an independent two-axis review when a signed or trial-authorized sheet and modeling config exist; for informal work it degrades to a lightweight read-only review. `/deliver-model` packages the artifact, use notes, and limitations for an informal handoff, or the full formal release package with evidence, read-back, deviations, hashes, reproduce command, and named approvals when formal delivery is claimed.
@@ -47,14 +47,9 @@ Model-invoked references that run beneath the other skills. Reach for them direc
 - **`model-review`**: two-axis Standards and Sheet review.
 - **`domain-modeling`**: sharpen the project's domain language and record hard-to-reverse decisions as ADRs.
 
-## Standalone and periodic
-
-- **`/improve-model-architecture`**: surveys deepening opportunities in a model; outputs candidates and a decision, not geometry changes.
-- **`/prototype-validation`**: physical validation plan and evidence loop for fit/function/manufacturability claims that kernel or simulation cannot settle.
-
 ## Standalone and reused
 
-- **`/research`** gathers primary-source answers into a cited file; **`/prototype`** answers one design question with throwaway work kept as a primary source; **`/grill-with-docs`** / **`/grill-me`** / **`/grilling`** drive decisions; **`/triage`** handles incoming reports; **`/wayfinder`** handles huge foggy efforts; **`/retro`** turns failures into environment checks; **`/handoff`** carries state across sessions/agents; **`/teach`** explains a concept in a durable lesson; **`/to-questionnaire`** turns a plan into a questionnaire for someone with context; **`/wait-what`** levels with you when a reply went over your head; **`/wizard`** builds a bash wizard for steps only a human can perform; **`/writing-for-agents`** is the standard for writing any skill; **`/to-tickets`** slices an accepted sheet or brief into build tickets.
+- **`/research`** gathers primary-source answers into a cited file; **`/prototype`** answers one design question with throwaway work kept as a primary source; **`/grill-with-docs`** / **`/grill-me`** / **`/grilling`** drive decisions; **`/triage`** handles incoming reports; **`/retro`** turns failures into environment checks; **`/handoff`** carries state across sessions/agents; **`/teach`** explains a concept in a durable lesson; **`/to-questionnaire`** turns a plan into a questionnaire for someone with context; **`/wait-what`** levels with you when a reply went over your head; **`/wizard`** builds a bash wizard for steps only a human can perform; **`/writing-for-agents`** is the standard for writing any skill; **`/to-tickets`** slices an accepted sheet or brief into build tickets.
 
 ## Precondition
 
@@ -66,8 +61,6 @@ The user has the next skill or flow step for their situation, with its invocatio
 
 ## Rules
 
-- One skill at a time unless a flow explicitly chains them.
 - Read the skill before quoting it or skipping a step.
 - State the leading word of the situation ("this is a Sheet failure, not a Standards failure") and name the next skill for the user to run.
-- User-invoked skills are entered by the user typing `/name`; this router only points.
 - Do not claim formal PASS or formal release evidence for work that has not produced it.

@@ -13,7 +13,7 @@ Use when a manufacturing process or material is chosen, a producibility question
 
 ## Vocabulary
 
-**Process profile**: the process/material/envelope/capability facts recorded in `docs/agents/modeling.md` that select mandatory DFM/DFA checks. _Avoid_: "shop notes".
+**Process profile**: the process/material/envelope/capability facts that select mandatory DFM/DFA checks; recorded in the modeling config for formal work, or in the design brief/task note for informal work. _Avoid_: "shop notes".
 
 **DFM/DFA**: design for manufacturing (can it be made at cost/capability) and design for assembly (can it be assembled, accessed, and disassembled). _Avoid_: "inspection" (that is verification of a made part).
 
@@ -25,7 +25,7 @@ Use when a manufacturing process or material is chosen, a producibility question
 
 ## Process profiles and mandatory checks
 
-Choose the profile(s) from the artifact profile and manufacturing context in `docs/agents/modeling.md`. Put the mandatory checks into the engineering sheet's verification plan with threshold source and method (`kernel`, `analytic`, `manual`, ...).
+Choose the profile(s) from the process/material/envelope facts (in the modeling config for formal work, or the design brief/task note for informal work) and, for formal work, the artifact profile. Put mandatory checks into the formal engineering sheet's verification plan with threshold source and method (`kernel`, `analytic`, `manual`, ...); for informal work, record the checks and their acceptance in the brief or task note.
 
 | Process | Mandatory checks to consider |
 | --- | --- |
@@ -58,9 +58,9 @@ For every deliverable required by the artifact profile:
 ## Done when
 
 - When no manufacturing process applies, `N/A — <reason>` is recorded and no process profile or DFM check is invented.
-- The process profile and artifact profile are recorded in `docs/agents/modeling.md`.
-- Every mandatory process check appears in the sheet verification plan with threshold source and method, or is explicitly excluded with a question.
-- The deliverable contract is listed with read-back requirements.
+- The process profile (and artifact profile in formal work) is recorded where the work keeps its decisions: the modeling config or engineering sheet for formal work, the design brief or task note for informal work.
+- In formal work, every mandatory process check appears in the sheet verification plan with threshold source and method, or is explicitly excluded with a question; in informal work, the checks and their acceptance are recorded in the brief or task note.
+- A formal deliverable contract is listed with read-back requirements; an informal deliverable names the artifact and limitations.
 - Missing process limits and capability numbers are open questions; one-way doors are gated on human approval.
 
 ## Reference
