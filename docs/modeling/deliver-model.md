@@ -1,33 +1,26 @@
 ## What it does
 
-`deliver-model` is the delivery gate. It turns a verified build into a handoff package: truth artifacts, renders, `report.json`, the signed engineering sheet, deviations/open questions, read-back evidence, hashes, and reproduce command, plus a delivery note. It refuses incomplete evidence and gates **one-way doors** on named human approval.
+`deliver-model` packages a modeling handoff at the depth the work's claim supports. An informal handoff gives artifacts or source files, how to open or use them, and known limitations. A formal release package gives the full evidence set: signed or trial-authorized engineering sheet, passing report and renders, review, read-back, deviations, hashes, reproduce command, and named approvals.
 
-Its defining constraint: the agent packages and reads back; it never self-approves an irreversible step or signs a safety/compliance release.
+Its defining constraint: the agent never claims more than the evidence proves and never self-approves an irreversible step or signs a safety/compliance release. Missing approvals ship a package marked pending, never as released.
 
 ## When to reach for it
 
-You invoke this by typing `/deliver-model`, and the agent won't reach for it on its own. Reach for it after [build-verify](./build-verify.md) has reached PASS and [model-review](./model-review.md) has run (or was explicitly skipped).
+You invoke this by typing `/deliver-model`, and the agent won't reach for it on its own. Reach for it when a result leaves your hands: an informal handoff in everyday work, or after [build-verify](./build-verify.md) PASS and [model-review](./model-review.md) for a formal release.
 
-## Prerequisites
+## Handoff vs formal release
 
-- Signed [engineering sheet](./engineering-sheet.md) or explicit trial authorization with pending human confirmation.
-- Passing report with renders and artifacts; modeling config and `ref/` present.
+An informal handoff needs only the artifact/source and honest notes; read-back is required only for format-usability claims and records whether it was geometric or structural/metadata-only. A formal release requires the sheet, passing report with renders, review, modeling config, and every deliverable the profile/process requires. Evidence gaps block formal delivery; pending approvals are a distinct pending state. Staged checks whose trigger covers the delivery stage must be run, waived, or excluded.
 
-## The read-back gate
+## Read-back and doors
 
-Delivery requires reopening every exported deliverable with an independent read-back: units, scale, orientation, coordinate frame, part names, and solid/mesh validity. A structural/metadata-only read-back is recorded as a limitation, not as proof that exported geometry survived. Rebuilding from the recorded command and comparing hashes/measurements proves reproducibility.
-
-## Risk and door
-
-The delivery note carries a one-way or two-way door call and blast radius. One-way doors (tooling, purchase, production release, certifications) require explicit named human approval recorded in the package; missing approval ships the package as pending approval, never as released.
+Visible files are not proof of usable exports: read-back distinguishes geometric verification from structural-only inspection, and structural-only results are recorded as limitations rather than proof that geometry survived. One-way doors (tooling, purchase, production release, certification) and safety/regulatory releases require named human approval; the agent never supplies it.
 
 ## It's working if
 
-- The package contains every deliverable required by the artifact profile and process.
-- Read-back results (geometric or structural-only) and limitations are recorded.
-- Deviations, waivers, open questions, hashes, tool versions, and the reproduce command appear in the delivery note.
-- One-way-door/safety approvals are named humans or marked pending.
+- Informal: artifact paths, use notes, and limitations are handed off; any claimed format usability has read-back or an explicit unverified limitation; no formal release claim is made.
+- Formal: the package contains every required deliverable; read-back and limitations are recorded; deviations, waivers, open questions, hashes, tool versions, sheet revision/hash, and reproduce command are in the delivery note; staged checks triggered by delivery are handled; approvals are named humans or the package is marked pending/blocked.
 
 ## Where it fits
 
-`deliver-model` is the last chain step after [model-review](./model-review.md). It consumes the [engineering sheet](./engineering-sheet.md), [model-verification](./model-verification.md) report contract, and [manufacturing-checks](./manufacturing-checks.md) deliverable contract.
+`deliver-model` is the handoff step after [build-verify](./build-verify.md) and, for formal release, after [model-review](./model-review.md). It consumes the [engineering sheet](./engineering-sheet.md), [model-verification](./model-verification.md) report contract, and [manufacturing-checks](./manufacturing-checks.md) when they apply.

@@ -1,5 +1,5 @@
 interface:
   display_name: "Deliver Model"
-  short_description: "Package verified artifacts, evidence, read-back, and approvals"
+  short_description: "Package a handoff: files and limitations, or formal release"
 policy:
   allow_implicit_invocation: false

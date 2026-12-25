@@ -9,7 +9,7 @@ Design models with explicit **design intent**: a small set of governing paramete
 
 ## Glossary
 
-Use these terms exactly. Consistent language is the point.
+Prefer these terms; the project's established domain vocabulary wins when it is clearer. Consistent language is the point. If a project already uses a different word for one of these concepts, use the project's word and map it once rather than renaming its glossary.
 
 **Design intent**: what must remain true across edits — function, interfaces, constraints, provenance — as opposed to incidental construction detail. _Avoid_: "the shape", "the geometry" when you mean intent.
 

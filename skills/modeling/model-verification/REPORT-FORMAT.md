@@ -1,6 +1,6 @@
 # Report Format
 
-Every verifier writes one JSON report. The report is the numeric track of dual-track evidence; renders are the visual track. Both are required for PASS.
+Every formal verifier writes one JSON report. The report is the numeric track of formal dual-track evidence; renders are the visual track. Both are required for formal PASS. Informal modeling work does not need a report unless it claims formal verification.
 
 ## Shape
 
@@ -62,7 +62,7 @@ Every verifier writes one JSON report. The report is the numeric track of dual-t
 ## Rules
 
 - `status` is `pass` only when every check has `pass: true`, the artifact exists, and at least one render exists. Otherwise `fail`.
-- `checks` is the verdict. Each check has a stable `id` matching the engineering sheet's verification plan, a `kind` from the catalog, `threshold`, `threshold_source` (`sheet: <row id>`, `ref/<path>[#location]`, or `provisional: setup` before the sheet exists), `actual`, `method`, and a `pass` flag. Optional `evidence` lists file paths backing manual/analytic/simulation/prototype/inspection checks.
+- `checks` is the verdict. Each check has a stable `id` matching the engineering sheet's verification plan, a `kind` from the catalog, `threshold`, `threshold_source` (`sheet: <row id>`, an indexed reference path `<path>[#location]` such as `knowledge/...`, `ref/...`, or a URL, or `provisional: setup` before the sheet exists), `actual`, `method`, and a `pass` flag. Optional `evidence` lists file paths backing manual/analytic/simulation/prototype/inspection checks.
 - `sheet` records the engineering-sheet path, revision, and sha256 the verifier ran against when a sheet exists. A report whose sheet revision/hash differs from the current sheet is stale and blocks delivery until rerun.
 - `method` is one of `kernel` (native kernel query), `derived` (computed from structured kernel output or source/sheet inputs), `analytic` (closed-form or standard calculation), `simulation` (FEA/CFD/thermal/etc.), `prototype` (physical test), `inspection` (measurement/metrology), or `manual` (recorded human observation). Put calculation details in `message`; never label a derived or manual check as `kernel`. Match the method to how the actual value was obtained: a value parsed from source text is `derived`, not `manual` or `kernel`.
 - Every mandatory verification row in the sheet appears in the report. Non-automated checks (`manual`, `analytic`, `simulation`, `prototype`, `inspection`) pass only when an observation or evidence record is cited in an optional `evidence` list of paths (or in `message`); a check not yet performed, or whose threshold/capability is still open, stays `pass: false` with a pending message, or is declared staged in the sheet—never silently omitted. A `manual` check names the observer and whether it is human observation or agent desk review; human confirmation pending stays non-passing or staged.

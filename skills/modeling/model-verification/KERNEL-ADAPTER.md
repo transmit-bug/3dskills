@@ -1,6 +1,6 @@
 # Kernel Adapter Contract
 
-The modeling skills own the **way**: truth artifact choice, verification obligations, report schema, checks, and gates. Kernel commands (the **tool**) belong to the kernel's own skill. A modeling skill never hardcodes a specific engine's CLI; it reads the kernel skill installed for the workspace and maps its output into the report contract.
+The modeling skills own the **way**: truth artifact choice, verification obligations, report schema, checks, and gates. Kernel commands (the **tool**) belong to the kernel's own skill. A modeling skill never hardcodes a specific engine's CLI; it reads the kernel skill installed for the workspace and maps its output into the report contract. This contract applies when a project verifier is built or reused for formal verification; informal scripts need not implement these flags.
 
 ## What a kernel skill or adapter must provide
 

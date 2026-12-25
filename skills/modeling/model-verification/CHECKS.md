@@ -1,23 +1,23 @@
 # Checks Catalog
 
-Pick checks that prove the engineering sheet's requirements. Every check needs a threshold with a source (sheet line or `ref/` entry). Prefer kernel-native measurements over estimates.
+This catalog applies when a formal verifier checks an engineering sheet. Pick checks that prove the sheet's requirements; every check needs a threshold with a source (sheet line or indexed reference entry). Prefer kernel-native measurements over estimates. Informal work can use existing commands, renders, scripts, or human acceptance without mapping to these kinds.
 
 | Kind | What it proves | Typical measurement | Threshold source |
 | --- | --- | --- | --- |
 | `geometry.validity` | Solid is buildable and closed | watertight, boundary edges, non-manifold edges, degenerate faces, consistent winding | sheet verification plan |
 | `geometry.dimension` | Envelope and key sizes match the sheet | bounding box, size, position, axis distance | sheet dimension row |
-| `fit.clearance` | Mating and moving parts clear or touch as designed | minimum distance between part pairs; contact type | `ref/specs/clearance-budget` or sheet |
+| `fit.clearance` | Mating and moving parts clear or touch as designed | minimum distance between part pairs; contact type | indexed clearance reference or sheet |
 | `assembly.interference` | No unintended solid overlap | intersection findings = 0 | sheet verification plan |
 | `assembly.contact` | Required fits and mates are present | expected contact pairs / flush contacts | sheet interfaces/mates |
 | `function.ratio` | Functional relation holds | center distance, gear ratio, stroke, travel | sheet requirements |
 | `assembly.motion` | Moving parts stay clear and travel within limits | swept collision/interference, travel envelope, DOF/range, stop positions | sheet interfaces/motion rows |
 | `assembly.access` | Assembly and tooling are possible | tool/fastener access, insertion/assembly sequence, wrench clearance | sheet interfaces/process constraints |
-| `process.dfm` | Geometry fits the chosen process | draft, tool radius/reach, wall, overhang/bridge, bend radius, gate/ejector, stock/envelope, finish | process profile + `ref/` |
+| `process.dfm` | Geometry fits the chosen process | draft, tool radius/reach, wall, overhang/bridge, bend radius, gate/ejector, stock/envelope, finish | process profile + indexed reference |
 | `deliverable.bom` | BOM is complete and consistent | part names/numbers, quantities, standard parts/alternates, material/finish, revision | sheet deliverable contract |
 | `deliverable.drawing` | Drawing matches the model and release needs | views/projection, units, dimensions/GD&T, datum scheme, title block, revision | sheet deliverable contract |
-| `manufacturing.wall` | Wall thickness is manufacturable | minimum wall thickness with location | `ref/standards` or sheet |
-| `manufacturing.overhang` | Printability / tool access | overhang angle, unsupported span, axis access | `ref/standards` or sheet |
-| `manufacturing.envelope` | Fits the process envelope | bounding box vs build volume | `ref/specs` or sheet |
+| `manufacturing.wall` | Wall thickness is manufacturable | minimum wall thickness with location | indexed reference or sheet |
+| `manufacturing.overhang` | Printability / tool access | overhang angle, unsupported span, axis access | indexed reference or sheet |
+| `manufacturing.envelope` | Fits the process envelope | bounding box vs build volume | indexed reference or sheet |
 | `evidence.render` | Visual track exists and is current | render files for configured views | sheet verification plan |
 | `evidence.artifact` | Truth artifact exists and rebuilds | export exists, read-back succeeds, clean rebuild matches | sheet truth artifact |
 

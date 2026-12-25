@@ -10,7 +10,7 @@ Type `/model-design`, or the agent reaches for it automatically when designing o
 
 ## The vocabulary is the point
 
-Use the words exactly: **governing parameter** (a driving value from the sheet/requirements), **datum** (explicit reference geometry), **skeleton** (shared construction carrying datums/parameters), **interface seam** (mating contract between parts/subassemblies), **rebuild path** (dependency chain to the truth artifact), **rebuild robustness** (clean regeneration across the legal range), **configuration** (named parameter set regenerated from the same source), **parameter sweep** (rebuild + verify across ranges/edge cases), **deliberate simplification** (recorded reduction with impact). Don't drift to "variable", "origin", "boundary", or "fork".
+Prefer these terms; the project's established domain vocabulary wins when it is clearer. **Governing parameter** (a driving value from the sheet, brief, or requirements), **datum** (explicit reference geometry), **skeleton** (shared construction carrying datums/parameters), **interface seam** (mating contract between parts/subassemblies), **rebuild path** (dependency chain to the truth artifact), **rebuild robustness** (clean regeneration across the legal range), **configuration** (named parameter set regenerated from the same source), **parameter sweep** (rebuild + verify across ranges/edge cases), **deliberate simplification** (recorded reduction with impact). If a project already uses a different word for a concept, use the project's word and map it once.
 
 ## Principles
 
@@ -26,7 +26,7 @@ Use the words exactly: **governing parameter** (a driving value from the sheet/r
 - Changing a governing requirement changes one source and derived dependents regenerate cleanly.
 - Interfaces reference shared datum/frame contracts.
 - A parameter sweep and configuration pass exist in verification evidence.
-- Simplifications appear in the sheet/report with affected checks marked.
+- Simplifications appear in the brief/sheet/report with affected checks marked.
 
 ## Where it fits
 

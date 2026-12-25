@@ -1,31 +1,28 @@
 ## What it does
 
-`ask-3d` is the router for the modeling skills: it names the modeling flows, on-ramps, and vocabulary layer and tells you which one fits your situation.
+`ask-3d` is the human entry and router for the modeling skills: it names the recommended **main flow**, the on-ramps, and the vocabulary layer, and points to the next skill for the situation. It performs no modeling work itself.
 
-Its defining constraint: the modeling skills own the modeling way; kernel commands belong to the kernel's own skill. The router routes between skills, it performs no work itself.
+Its defining constraint: the modeling skills own the modeling way; kernel commands belong to the kernel's own skill. There is no repository mode to choose; depth follows the work's claim. The router only points, and user-invoked skills are entered by the user typing `/name`.
 
 ## When to reach for it
 
-You invoke this by typing `/ask-3d`, and the agent won't reach for it on its own. Reach for it when you know the outcome you want but not which modeling skill or sequence to use, or when you need to see the whole system at once.
+You invoke this by typing `/ask-3d`, and the agent won't reach for it on its own. Reach for it when you know the outcome you want but not which modeling skill or sequence fits.
 
-| Your situation | Where to go |
+| Your situation | Where to start |
 | --- | --- |
-| First time in a modeling repo | `/setup-modeling-skills` then `/ask-3d` again |
-| Messy references | `/ref-intake` |
-| Existing or legacy model | `/model-intake` |
-| Ready to commit requirements | `/engineering-sheet` |
+| Teaching, concept, knowledge example, quick edit, or other informal work | Start from existing source and commands; a `/engineering-sheet` design brief is optional |
+| Manufacturing, production, safety/regulatory, signed handoff, or deterministic PASS | `/engineering-sheet` for a formal sheet; `/setup-modeling-skills` only if formal verification fields or a verifier are missing |
+| Messy or scattered references | `/ref-intake` |
+| Existing, legacy, or as-built model | `/model-intake` |
+| Model fails, a check goes red, or a print/fit/read-back is wrong | `/diagnosing-model` |
 
-## The map
-
-- **Main flow**: `/setup-modeling-skills` -> gather material (`/ref-intake`, `/model-intake`, `/research`, `/prototype`, grilling) -> `/engineering-sheet` -> `/build-verify` slices -> `/model-review` -> `/deliver-model`.
-- **On-ramps**: messy references, existing/legacy models, hard failures (`/diagnosing-model`), huge foggy efforts (`/wayfinder`).
-- **Vocabulary layer**: `/model-verification`, `/model-design`, `/tolerance-stack`, `/manufacturing-checks`, `/physics-verification`, `/domain-modeling`.
+The full situation table, flow sequence, and vocabulary groups live in the [skill](../../skills/modeling/ask-3d/SKILL.md) and the [bucket README](../../skills/modeling/README.md); this page does not copy them. Do not infer formal delivery from the presence of CAD files or renders.
 
 ## It's working if
 
-- It points at one concrete skill or ordered flow and names the leading word of the situation.
-- It never paraphrases a skill without having read that skill's `SKILL.md`.
-- It refuses to route pure code work to a modeling skill.
+- It names the next skill or flow step for the user, with its invocation name and the leading word of the situation.
+- It never paraphrases a skill without having read that skill's `SKILL.md`, and never sends informal work through formal release gates or claims formal PASS for it.
+- It never fires another user-invoked skill from the router.
 
 ## Where it fits
 

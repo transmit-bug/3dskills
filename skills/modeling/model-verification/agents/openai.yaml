@@ -1,3 +1,3 @@
 interface:
   display_name: "Model Verification"
-  short_description: "Authority separation, tight verifier loop, report schema, and checks"
+  short_description: "Formal verification contract: report, checks, profiles, adapter"

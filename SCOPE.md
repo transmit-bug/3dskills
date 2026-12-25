@@ -7,7 +7,7 @@ This repo is a curated set of skills for serious 3D modeling, the **modeling way
 An idea stays open only if it clears **both** parts:
 
 1. **Observed failure.** It describes something that went wrong in a real modeling session: what you ran, what the skill did, what you expected. A hypothetical improvement ("it would be better if...") does not clear this part.
-2. **Fits the philosophy.** It respects the two iron laws in [AGENTS.md](./AGENTS.md) (authority separation and closed-loop dual-track evidence), ships as operation spec + executable path + embedded verification obligation, and does not repeat anything in [`.out-of-scope/`](./.out-of-scope/README.md).
+2. **Fits the philosophy.** It respects the two iron laws in [AGENTS.md](./AGENTS.md) (authority separation and closed-loop evidence proportional to the claim), ships as operation spec + executable path + embedded verification obligation scaled to the claim, and does not repeat anything in [`.out-of-scope/`](./.out-of-scope/README.md).
 
 Size is irrelevant: a one-word fix and a rewrite face the same bar.
 

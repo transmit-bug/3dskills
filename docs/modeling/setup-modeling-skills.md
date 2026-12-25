@@ -1,25 +1,27 @@
 ## What it does
 
-`setup-modeling-skills` writes the per-repo configuration every skill reads: the artifact profile, truth artifact and kernel skill, the verifier command, deliverable contract, units and tolerances, the `ref/` directory, and the project config docs (`docs/agents/issue-tracker.md`, `triage-labels.md`, `domain.md`). It is prompt-driven, not a script: it explores the repo and installed kernel skills, proposes the toolchain and defaults, and waits for confirmation before writing. In a fresh workspace it bootstraps local-markdown tracker defaults, single-context domain docs, and copies candidate reference files into `ref/` with their source recorded.
+`setup-modeling-skills` optionally records the per-repo context modeling skills read: existing model sources and commands, reference locations, units, and kernel tools. Formal verification fields — artifact profile, deterministic verifier, report/renders paths, tolerances, deliverable contract — are filled only when the work needs formal acceptance. Project config docs are optional.
+
+Its defining constraint: setup is a prompt-driven recording step, not a gate. It surveys what exists, presents what it found and proposes, and waits for explicit confirmation before writing. Without confirmation it writes nothing; unattended continuation requires explicit authorization recorded with the defaults applied.
 
 ## When to reach for it
 
-You invoke this by typing `/setup-modeling-skills`, and the agent won't reach for it on its own. Reach for it once per repo before the first modeling skill run, when `docs/agents/modeling.md`, the project config docs, or the reference directory is missing and other skills tell you to run it.
+You invoke this by typing `/setup-modeling-skills`, and the agent won't reach for it on its own. Setup is optional and not required before modeling. Reach for it when you want the repo context recorded once, when formal verification needs a profile or verifier, or when project config docs are missing and you want tracked work.
 
-## The reference directory and config docs
+## What it records
 
-`ref/` is the workspace's **evidence register**: immutable primary sources indexed with source, version/date, authority, and constraints; skills cite entries by path and conflicting values become open questions. The layout and index columns live in the skill's `modeling.md` seed. Tracker, triage-label, and domain-doc seeds live in the skill's `templates/` and are written only when absent.
-
-## The truth artifact drives the kernel
-
-The consumer's required artifact picks the kernel skill: STEP goes to a parametric B-rep kernel, STL/3MF to a mesh/print kernel, `.blend` to a headless scene kernel, web scenes to a scene build, drawings to drawing export. Kernel commands live in that kernel's own skill; the modeling skills only exchange truth artifacts and report contracts. Setup scaffolds the verifier and proves the loop by making it fail on a seeded defect, then pass on the restored source.
+- **Shared context:** existing model source(s), build/regenerate command, existing check/verify command, reference locations and index, units, and kernel/tool version. Informal work can leave formal fields out.
+- **References:** existing homes such as `knowledge/`, `docs/`, or `ref/` are indexed in place; a reference directory is created or copied into only when needed. See [ref-intake](./ref-intake.md) for intake rules.
+- **Formal verification:** when formal acceptance is needed, setup records the artifact profile, truth artifact, kernel skill, verifier, report/renders paths, tolerances, deliverable contract, and process context. It reuses an existing verify command instead of creating a second verifier. The [model-verification](./model-verification.md) contract owns the report, checks, profiles, and kernel adapter; setup proves the loop by making it red on a seeded defect without overwriting green evidence, then green on the restored source.
+- **Project config docs:** issue tracker, triage labels, and domain docs are written only after confirmation and only when the workflow needs tracked work.
 
 ## It's working if
 
-- `docs/agents/modeling.md` names the truth artifact, kernel skill, verifier command, units, tolerances, and reference directory path.
-- `docs/agents/issue-tracker.md`, `triage-labels.md`, and `domain.md` exist with the repo's tracker/label/domain conventions; `ref/README.md` indexes the references and their sources.
-- The declared verifier has produced a report and a render, has failed on a deliberate defect without overwriting green evidence, and passes on the default source.
+- The user confirmed the writes, or explicitly authorized defaults/automation and that authorization is recorded; an unattended run stops after presenting findings.
+- `docs/agents/modeling.md` records existing sources, commands, reference locations, and units; formal fields are filled only when needed.
+- If formal verification was requested, a reused or created verifier has produced a report and renders, went red on a seeded defect without overwriting green evidence, and passes on the default source.
+- No verifier, reference copy, or config doc was created without a reason and confirmation.
 
 ## Where it fits
 
-`setup-modeling-skills` is the **run-once setup** precondition for the modeling flow. Its consumer is [engineering-sheet](./engineering-sheet.md); [model-verification](./model-verification.md) defines the report and checks the verifier it scaffolds; [build-verify](./build-verify.md) runs the loop setup proved live. The [modeling bucket README](../../skills/modeling/README.md) lists the full set.
+`setup-modeling-skills` is an optional configuration step beside the modeling flow. Its consumers are [engineering-sheet](./engineering-sheet.md), [build-verify](./build-verify.md), and [model-verification](./model-verification.md); the [modeling bucket README](../../skills/modeling/README.md) lists the full set.

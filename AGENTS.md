@@ -6,24 +6,24 @@
 
 Two iron laws govern the suite:
 
-1. **Authority separation** — validation authority never belongs to the executor. A deterministic geometry kernel adjudicates geometry; analytic calculation, validated simulation, prototype test, or inspection adjudicates physical claims; a qualified human owns safety and trade-offs.
-2. **Closed-loop evidence** — a modeling step is done only when its verifier passes and **dual-track evidence** exists: visual renders plus a machine-readable report (`report.json`). Authority runs by claim type, never by agent assertion.
+1. **Authority separation** — validation authority never belongs to the executor. A deterministic geometry kernel adjudicates geometry; analytic calculation, validated simulation, prototype test, or inspection adjudicates physical claims; a human owns visual/aesthetic judgement; a qualified human owns safety and trade-offs.
+2. **Closed-loop evidence** — a modeling claim is done only when a loop that can fail on its defect passes with evidence proportional to the claim. Informal work uses the task's declared acceptance (existing command, render diff, human review, explanation check); formal release claims use a deterministic verifier plus **dual-track evidence** (renders plus machine-readable `report.json`). Authority runs by claim type, never by agent assertion.
 
-Every modeling skill ships as a **triad**: operation spec + executable path + embedded verification obligation. The modeling way is kernel-agnostic; tool-specific commands/quirks belong in kernel skills, not here.
+Every modeling skill ships as a **triad**: operation spec + executable path + embedded verification obligation scaled to the claim. The modeling way is kernel-agnostic; tool-specific commands/quirks belong in kernel skills, not here.
 
 ## Architecture & Data Flow
 
 The repo is a skill *system*, not a list. It follows two layers:
 
 - **`skills/modeling/`** (16 skills): the modeling way, with a user-invoked main flow, on-ramps, and a model-invoked vocabulary layer.
-  - Flow: `/setup-modeling-skills` -> gather (`/ref-intake`, `/model-intake`, `/research`, `/prototype`, grilling) -> `/engineering-sheet` (commitment point) -> `/build-verify` slices -> physical validation when needed (`/prototype-validation`) -> `/model-review` -> `/deliver-model`.
-  - On-ramps: `/ref-intake`, `/model-intake`, `/diagnosing-model`, `/wayfinder`, `/triage`; periodic `/improve-model-architecture`.
+  - Main flow: gather context (on-ramps `/ref-intake`, `/model-intake`, `/research`, `/prototype`, grilling) -> `/engineering-sheet` (short design brief by default; formal signed or trial-authorized sheet when formal acceptance is needed) -> `/build-verify` slices (claim-appropriate loop; deterministic verifier for formal claims) -> physical validation when needed (`/prototype-validation`) -> `/model-review` when review is wanted (full with sheet/config, lightweight otherwise) -> `/deliver-model` (informal handoff or formal release package).
+  - On-ramps: `/ref-intake`, `/model-intake`, `/diagnosing-model`, `/wayfinder`, `/triage`; periodic `/improve-model-architecture`. `/setup-modeling-skills` is optional and records repo context only after confirmation.
   - Vocabulary layer (model-invoked): `model-verification` (report/checks/profiles/kernel adapter contract), `model-design`, `tolerance-stack`, `manufacturing-checks`, `physics-verification`, `model-review`, `diagnosing-model`.
 - **`skills/productivity/`** (16 skills): general workflow/methodology used across fields, including `writing-for-agents` (authoring standard), `domain-modeling` (GLOSSARY/ADR), `grilling`, `research`, `prototype`, `retro`, `to-tickets`, `triage`, `wayfinder`, `wizard`, and session/teaching utilities.
 
 Promoted buckets are `skills/modeling/` and `skills/productivity/`; every promoted skill appears in the top-level `README.md`, `.claude-plugin/plugin.json`, its bucket README, and a docs page under `docs/<bucket>/`. `skills/misc/`, `skills/in-progress/`, and `skills/deprecated/` are non-promoted (no plugin/README/docs). Skills compose by naming the skill string through the host's Skill tool; user-invoked skills are reached only by the human typing `/name`.
 
-Data flow for a modeling run: references/evidence -> signed engineering sheet (provenance, tolerances, verification plan, methods, risks) -> build slice -> deterministic verifier -> `report.json` + renders -> review -> delivery package with read-back and approvals.
+Data flow for a modeling run follows the work's claim: informal work goes intent/brief -> existing or chosen loop -> declared acceptance -> handoff; formal release work goes references/evidence -> signed or trial-authorized engineering sheet (provenance, tolerances, verification plan, methods, risks) -> build slice -> deterministic verifier -> `report.json` + renders -> review -> delivery package with read-back and approvals.
 
 ## Key Directories
 
@@ -78,23 +78,23 @@ jq -r '.skills[]' .claude-plugin/plugin.json | while read -r p; do [ -f "$p/SKIL
 
 ### Modeling contracts (single sources of truth)
 
-- **Verification report**: owned by `model-verification/REPORT-FORMAT.md` — status, artifact, units, tool, `sheet{path,revision,sha256}`, checks (`id`, `kind`, `method`, `threshold`, `threshold_source`, `actual`, `location`, `pass`, `message`, optional `evidence`), metrics, renders, reproduce command, `limitations` (read-back mode, precision, unavailable capabilities). Check `method` classes: `kernel | derived | analytic | simulation | prototype | inspection | manual`; non-kernel methods never pose as kernel passes.
-- **Checks / profiles / adapters**: `model-verification/CHECKS.md`, `PROFILES.md` (artifact profiles: mechanical-part/assembly, additive-print, sheet-metal, injection-molded, dcc-scene, web-asset), `KERNEL-ADAPTER.md` (kernel capability table, read-back mode, version-skew handling, CLI override contract `--model/--out-dir/--report`).
-- **Engineering sheet**: owned by `engineering-sheet/ENGINEERING-SHEET-FORMAT.md` — provenance (`measured | user | standard | derived | assumed`), threshold rules, method/evidence truthfulness, CTQ/tolerance stack, risk/assumptions, staged verification, sign-off/revision. Human signs; agent drafts/challenges; one-way doors need named human approval; agent never signs for the human.
-- **References**: `ref/` layout and index columns (`File | Source | Version/Date | Authority | Constrains | Notes`) owned by `setup-modeling-skills/modeling.md`; evidence register/extraction rules in `ref-intake`.
-- **Config docs**: `setup-modeling-skills` writes `docs/agents/modeling.md` plus project config seeds from `setup-modeling-skills/templates/` (`issue-tracker-*.md`, `triage-labels.md`, `domain.md`). Missing config falls back to local `.scratch/<feature-slug>/` and single-context domain docs.
+- **Verification report**: owned by `model-verification/REPORT-FORMAT.md` as the formal verification/release contract — status, artifact, units, tool, `sheet{path,revision,sha256}`, checks (`id`, `kind`, `method`, `threshold`, `threshold_source`, `actual`, `location`, `pass`, `message`, optional `evidence`), metrics, renders, reproduce command, `limitations` (read-back mode, precision, unavailable capabilities). Check `method` classes: `kernel | derived | analytic | simulation | prototype | inspection | manual`; non-kernel methods never pose as kernel passes. Informal work does not need a report unless it claims formal verification.
+- **Checks / profiles / adapters**: `model-verification/CHECKS.md`, `PROFILES.md` (artifact profiles for formal claims: mechanical-part/assembly, additive-print, sheet-metal, injection-molded, dcc-scene, web-asset), `KERNEL-ADAPTER.md` (kernel capability table, read-back mode, version-skew handling, formal verifier CLI override contract `--model/--out-dir/--report`).
+- **Engineering sheet / design brief**: formal sheet owned by `engineering-sheet/ENGINEERING-SHEET-FORMAT.md` — provenance (`measured | user | standard | derived | assumed`), threshold rules, method/evidence truthfulness, CTQ/tolerance stack (or `N/A — reason`), risk/assumptions, staged verification, sign-off/revision. Human signs; agent drafts/challenges; one-way doors need named human approval; agent never signs for the human. Informal work uses the non-blocking design brief in `engineering-sheet/DESIGN-BRIEF-FORMAT.md`.
+- **References**: pointer-first evidence register; existing reference homes and index columns are preferred, with the `ref/` layout as a default owned by `setup-modeling-skills/modeling.md`; copy only volatile, external, or requested sources. Evidence register/extraction rules in `ref-intake`.
+- **Config docs**: `setup-modeling-skills` is optional and writes `docs/agents/modeling.md` only after explicit confirmation, recording existing sources/commands/reference locations plus formal verification fields only when needed. Project config seeds from `setup-modeling-skills/templates/` (`issue-tracker-*.md`, `triage-labels.md`, `domain.md`) are written only when the workflow needs them. Missing config falls back to local `.scratch/<feature-slug>/` and single-context domain docs.
 
 ### Scripts and state
 
 - Bash templates use `set -euo pipefail`; print `KEY=VALUE` for agent parsing; keep frozen library code above an explicit marker; CLI overrides so fixtures never overwrite green evidence.
-- State lives in repo files: `GLOSSARY.md` + `docs/adr/`, `.scratch/<feature-slug>/` (local issue/spec/sheet/validation records), `ref/` (immutable primary sources), `output/` (artifact/report/renders). Derived extracts never overwrite references.
-- No engine CLI/name in `skills/modeling/` or `docs/modeling/`; test automation relies on red-capable fixtures and dual-track evidence rather than assertions of done.
+- State lives in repo files as the repo's conventions dictate: `GLOSSARY.md` + `docs/adr/`, `.scratch/<feature-slug>/` (local issue/spec/brief/sheet/validation records), reference sources indexed in place (copied only when needed), and the project's artifact/output location. Derived extracts never overwrite references.
+- No engine CLI/name in `skills/modeling/` or `docs/modeling/`; test automation relies on claim-appropriate red-capable loops (and formal dual-track evidence) rather than assertions of done.
 
 ## Important Files
 
 - `skills/modeling/ask-3d/SKILL.md` — router over modeling flows, on-ramps, vocabulary, and general skills.
-- `skills/modeling/setup-modeling-skills/SKILL.md` + `modeling.md` + `templates/` — per-repo setup: artifact profile, truth artifact, kernel skill, verifier, `ref/`, and `docs/agents/` config seeds.
-- `skills/modeling/engineering-sheet/SKILL.md` + `ENGINEERING-SHEET-FORMAT.md` — the commitment point and its rules.
+- `skills/modeling/setup-modeling-skills/SKILL.md` + `modeling.md` + `templates/` — optional repo context: existing sources and commands, reference locations, formal verification fields when needed, and `docs/agents/` config seeds.
+- `skills/modeling/engineering-sheet/SKILL.md` + `DESIGN-BRIEF-FORMAT.md` + `ENGINEERING-SHEET-FORMAT.md` — the commitment point: brief by default, formal sheet when needed.
 - `skills/modeling/model-verification/` — `REPORT-FORMAT.md`, `CHECKS.md`, `PROFILES.md`, `KERNEL-ADAPTER.md` (verification contract).
 - `skills/modeling/build-verify/SKILL.md`, `model-review/SKILL.md`, `deliver-model/SKILL.md`, `diagnosing-model/SKILL.md`, `ref-intake/SKILL.md`, `model-intake/SKILL.md`, `prototype-validation/SKILL.md`, `improve-model-architecture/SKILL.md` — core flows.
 - `skills/modeling/model-design/SKILL.md`, `tolerance-stack/SKILL.md`, `manufacturing-checks/SKILL.md`, `physics-verification/SKILL.md` — vocabulary/reference layer.
@@ -116,8 +116,8 @@ jq -r '.skills[]' .claude-plugin/plugin.json | while read -r p; do [ -f "$p/SKIL
 
 - **Repository checks (run after every edit):** `npm run check-frontmatter`; skill name == folder; user-invoked flag matches `agents/openai.yaml` policy; plugin/docs/README/bucket registration complete; relative links resolve; code fences paired; no engine binding in `skills/modeling/` or `docs/modeling/`; router (`ask-3d`) lists all modeling skills.
 - **Authoring audit:** pass changed skills/docs through `skills/productivity/writing-for-agents` (invocation mode, pointer triggers, progressive disclosure, single-source ownership, completion criteria, no no-ops); use a fresh-context subagent reviewer for larger changes.
-- **Suite validation:** cold-start subagent trials in isolated `.scratch/modeling-way-core/` workspaces exercise the full flow (setup -> refs/intake -> sheet -> build-verify -> review -> delivery) with green runs, seeded red fixtures, and an external kernel skill; record verdicts, evidence paths, and skill gaps. Verifier red/green must use `--model/--out-dir/--report` overrides so green evidence is never overwritten.
-- **Evidence standard:** a modeling claim is done only when the deterministic check passes and the artifacts exist (renders + `report.json`, STEP/STL/3MF/`.blend`/GLB as declared). Manual/simulation/prototype evidence names its method, observer/source, and evidence path; unresolved thresholds/capabilities stay pending or staged, never pass.
+- **Suite validation:** cold-start subagent trials in isolated `.scratch/` workspaces exercise both the informal main flow (no config/ref/verifier; existing script/render/human acceptance) and the formal flow (refs/intake -> sheet -> verifier -> review -> delivery) with green runs, seeded red fixtures, and an external kernel skill; record verdicts, evidence paths, and skill gaps. Formal verifier red/green must use `--model/--out-dir/--report` overrides so green evidence is never overwritten.
+- **Evidence standard:** informal claims are done when the task's declared acceptance passes with honest evidence; formal release claims are done only when the deterministic verifier passes and the artifacts exist (renders + `report.json`, STEP/STL/3MF/`.blend`/GLB as declared). Manual/simulation/prototype evidence names its method, observer/source, and evidence path; unresolved thresholds/capabilities stay pending or staged, never pass.
 
 ## Agent skills
 
@@ -135,4 +135,4 @@ Single-context: `GLOSSARY.md` at the repo root plus ADRs in `docs/adr/`. Consume
 
 ### Modeling config
 
-Artifact profile, truth artifact, kernel skill, verifier command, units/tolerances, reference directory, and deliverable contract live in `docs/agents/modeling.md`.
+Optional per-repo context lives in `docs/agents/modeling.md`: existing model sources and commands, reference locations, units, and kernel/tool versions; formal verification fields (artifact profile, truth artifact, verifier command, report/renders paths, units/tolerances, deliverable contract) are filled only when formal verification is needed.

@@ -1,40 +1,41 @@
 ---
 name: build-verify
-description: "Build a modeling slice and run its deterministic verifier in a tight loop until PASS, with renders and report evidence."
+description: "Build a modeling slice and close its feedback loop: existing commands, renders, and human or script acceptance by default; the deterministic verifier loop when formal verification is claimed."
 disable-model-invocation: true
 ---
 
 # Build and Verify
 
-Execute one modeling slice through the **closed loop**: build -> deterministic verifier -> read report and renders -> fix -> rerun. PASS is adjudicated by the verifier, never by a prose claim.
+Build one modeling slice and iterate until its acceptance holds. The loop's authority follows the work's claim:
+
+- **Informal work (default):** use the project's existing build/check commands, render comparison, scripts, human acceptance, or an explanation check. Do not claim formal PASS.
+- **Formal verification:** when the work needs a deterministic PASS (manufacturing or production delivery, safety/regulatory, signed handoff, or the user asks for formal verification), drive the deterministic verifier loop with report and renders. PASS is adjudicated by the verifier, never by a prose claim.
 
 ## Preconditions
 
-- Engineering sheet exists and is signed or explicitly authorized for the trial (if not, tell the user to run `/engineering-sheet`).
-- Modeling config, reference directory, and verifier command exist (if not, tell the user to run `/setup-modeling-skills`).
-- The slice comes from a ticket if one exists; otherwise take one slice from the sheet's verification plan groups. Every slice has acceptance criteria and check ids from the sheet.
+- Read the slice and its acceptance from the ticket, design brief, engineering sheet, or the user's task. If no acceptance is stated, propose one or ask.
+- Informal work needs no signed sheet, modeling config, or verifier. Use the existing source, toolchain, and commands.
+- Formal verification needs a signed or trial-authorized engineering sheet, modeling config with the release fields, reference locations, and a verifier command. If missing, tell the user to run `/engineering-sheet` or `/setup-modeling-skills` for the missing pieces.
 
 ## Process
 
-1. **Read the slice.** Identify the sheet rows (dimensions, interfaces, tolerances, verification-plan checks) and any `ref/` entries the slice depends on. Confirm every referenced file exists; if a reference is missing, stop and raise it.
-2. **Confirm the loop is red-capable.** If the verifier command is missing or is not wired to this slice's checks, call the Skill tool with `model-verification` and build the verifier first, following the artifact profile ([PROFILES.md](../model-verification/PROFILES.md)) and kernel adapter contract. A verifier that cannot fail on a seeded defect is not a gate. To exercise a fixture without touching green evidence, use the verifier's `--model`, `--out-dir`, and `--report` overrides.
-3. **Build one vertical slice.** A slice is one feature, part, or interface taken to full verification PASS, not "all sketches then all features". A preserved/frozen assembly verified unchanged counts as one slice when the sheet covers it as one deliverable and no geometry edits are requested; otherwise split by feature or interface. Write the modeling source through the declared kernel skill with design intent from `model-design` (governing parameters, datums, interface seams), and keep dimensions parameterized from sheet values where the source supports it.
-4. **Run the verifier** headless. Read the report: failing check ids, expected vs actual, locations, and the renders. On FAIL:
-   - when the sheet revision changes a check threshold or expected value, update the verifier's check table/constants in the same slice before rerunning; the report's `sheet.sha256` proves freshness only after a rerun;
-   - change the geometry or parameters the report points at;
-   - never lower a sheet threshold to pass (that needs a sheet revision);
-   - if a check is marked manual/derived/analytic/simulation/prototype/inspection/unsupported by the kernel adapter, verify or record the evidence according to its `method` — fits, tolerance stack, and inspection evidence use `tolerance-stack`; analytic/simulation/prototype physical claims use `physics-verification`; DFM/process/deliverable checks use `manufacturing-checks`; the report contract lives in `model-verification` — rather than pretending a kernel pass;
-   - if failures resist a direct fix, call the Skill tool with `diagnosing-model` and follow its tight-loop gate.
-5. **On PASS, collect evidence.** Confirm `report.json` has `status: pass`, every check passes with its `method` and `threshold_source`, the renders exist at configured paths, and the truth artifact exists. Rebuild the artifact from the documented command and confirm the result matches; don't rely on a stale output. When the profile requires drawing/BOM/export deliverables, produce and read them back now. Record the sheet revision/hash in the report so a stale report cannot outlive a sheet edit.
-6. **Close the slice.** Call the Skill tool with `model-review` for the two-axis review when the build is ready for review. Record the evidence paths and outcome in the slice ticket, or in the sheet revision log when no ticket exists. Report deviations from the sheet as revision requests rather than silent drift.
+1. **Read the slice.** Identify the requirements, dimensions, interfaces, or acceptance criteria the slice must satisfy and any references it depends on. If a required reference is missing, stop and raise it.
+2. **Confirm the loop can fail on the claim.** Informal: name the command, render comparison, script, or human check that will show the slice failing now or on a seeded defect. Formal: if the verifier is missing or not wired to this slice's checks, call the Skill tool with `model-verification` and build it first, following the artifact profile and kernel adapter contract. A verifier that cannot fail on a seeded defect is not a gate. To exercise a fixture without touching green evidence, use its `--model`, `--out-dir`, and `--report` overrides when available.
+3. **Build one vertical slice.** A slice is one feature, part, or interface taken to acceptance, not "all sketches then all features". A preserved/frozen assembly verified unchanged counts as one slice when the sheet or brief covers it as one deliverable and no geometry edits are requested; otherwise split by feature or interface. Write the modeling source through the declared kernel skill with design intent from `model-design` (governing parameters, datums, interface seams), and keep dimensions parameterized from the sheet, brief, or task where the source supports it.
+4. **Run the loop and fix failures.**
+   - Informal: run the declared build/check/render command or review; on failure, change the geometry or parameters the failure points at and rerun. A threshold or acceptance change is a decision recorded in the brief/task note, not a silent tweak.
+   - Formal: run the verifier headless and read the report: failing check ids, expected vs actual, locations, and renders. On FAIL, update the verifier's check table/constants when a sheet revision changes them before rerunning; change the geometry or parameters the report points at; never lower a sheet threshold to pass. For checks marked manual/derived/analytic/simulation/prototype/inspection/unsupported, record evidence according to the method using `tolerance-stack`, `physics-verification`, or `manufacturing-checks`; the report contract lives in `model-verification`. Record the sheet revision/hash in the report so a stale report cannot outlive a sheet edit.
+   - For a stubborn failure, call the Skill tool with `diagnosing-model` and follow its tight-loop gate.
+5. **Collect evidence on acceptance.**
+   - Informal: record what was run or reviewed, the result, any render or script output, and known limitations. No fixed report is required.
+   - Formal: confirm the report has `status: pass`, every check passes with its `method` and `threshold_source`, the renders exist at configured paths, and the truth artifact exists. Rebuild the artifact from the documented command and confirm the result matches; don't rely on a stale output. Produce and read back drawing/BOM/export deliverables when the profile requires them.
+6. **Close the slice.** Record the evidence path and outcome in the slice ticket, brief, sheet revision log, or task note. For formal work ready for review, call the Skill tool with `model-review` for the two-axis review. Report deviations as revision or decision requests rather than silent drift.
 
 ## Done when
 
-- The verifier exits `0` and the report's `status` is `pass`.
-- Renders and report exist at the configured paths; every check has a threshold source.
-- The truth artifact exists and reproduces from the documented rebuild command.
-- The slice records the evidence paths and PASS verdict.
+- **Informal:** the declared acceptance was observed and its evidence (command output, render review, script result, human acceptance, or explanation check) is recorded; the artifact exists at the expected location; no formal PASS is claimed.
+- **Formal:** the verifier exits `0` and the report's `status` is `pass`; renders and report exist at the configured paths; every check has a threshold source; the truth artifact exists and reproduces from the documented rebuild command; the slice records the evidence paths and PASS verdict.
 
 ## Failure output
 
-When the slice cannot reach PASS, report the failing check ids, what the verifier measured versus expected, the location, and what was tried. Do not report the slice as done.
+When the slice cannot reach acceptance, report the failing check id or observed mismatch, what was measured or reviewed versus expected, the location when known, and what was tried. Do not report the slice as done.

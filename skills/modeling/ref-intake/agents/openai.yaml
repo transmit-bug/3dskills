@@ -1,5 +1,5 @@
 interface:
   display_name: "Reference Intake"
-  short_description: "Index, extract, and reconcile modeling references"
+  short_description: "Index references in place, extract load-bearing values, reconcile conflicts"
 policy:
   allow_implicit_invocation: false

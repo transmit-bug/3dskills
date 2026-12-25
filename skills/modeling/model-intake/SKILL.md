@@ -1,26 +1,29 @@
 ---
 name: model-intake
-description: "Intake an existing, legacy, scanned, or as-built model: baseline, as-built vs target, and frozen-edit vs parametric-rebuild strategy."
+description: "Intake an existing, legacy, scanned, or as-built model: short inventory, optional measured baseline, as-built vs target, and frozen-edit vs parametric-rebuild strategy."
 disable-model-invocation: true
 ---
 
 # Model Intake
 
-Starting from an existing model (legacy STEP, mesh, scan, or inherited parametric source) is not the same as designing greenfield. This skill preserves the source, establishes a **measured baseline**, separates as-built from target, and chooses how much design intent to restore.
+Starting from an existing model (legacy STEP, mesh, scan, or inherited parametric source) is not the same as designing greenfield. This skill preserves the source, establishes what the existing model is, separates as-built from target when it matters, and chooses how much design intent to restore.
 
 ## Preconditions
 
-- Modeling config and reference directory exist; if not, tell the user to run `/setup-modeling-skills`.
-- Kernel skill available for inspect/measure/read-back; if not, ask the user to install or name it.
+- No setup is required. Use the kernel skill or tool available for inspect/measure/read-back; if none is available, ask the user to install or name it.
+- Read `docs/agents/modeling.md` and reference locations when they exist; they are not required for an inventory.
 - When references also need gathering, tell the user to run `/ref-intake`.
 
 ## Process
 
-1. **Preserve and identify.** Record the source path, version/date, and sha256; leave the original untouched. Copy the intake source into a workspace intake location if it will be edited. Classify it: parametric source, frozen B-rep/STEP, mesh/STL, scan/point cloud, DCC scene, or mixed. Record what the format no longer carries (history tree, constraints, tolerances, materials, metadata).
-2. **Normalize and measure.** Establish units, scale, coordinate frame/orientation, and part naming using the kernel skill's inspect/measure commands. Run validity checks: watertight/manifold, boundary/non-manifold edges, shells/mixed bodies, self-intersections, degenerate faces. Record tool/version and whether read-back is geometric or structural-only.
-3. **Write the baseline record.** Put the intake report in the feature directory (`model-intake.md` for local markdown) and measured baseline data (`ref/measurements/<name>-baseline.json` with source `measured from model <path>@<hash>`, date, tool, method). Dimensions whose only source is the existing model or its comments are `measured` baseline/regression values, not design derivation; say so.
-4. **Separate as-built from target.** Compare the baseline with references (`ref-intake.md`) and the stated requirements: list deltas, stale/unknown features, conflicts, missing data, and questions. Record whether the goal is reverse engineering, modification, repair, or a rebuild to new requirements.
-5. **Choose the strategy** with the tradeoffs on the table:
+1. **Preserve and identify.** Record the source path, version/date, and sha256; leave the original untouched. Copy the intake source into a workspace intake location only if it will be edited. Classify it: parametric source, frozen B-rep/STEP, mesh/STL, scan/point cloud, DCC scene, or mixed. Record what the format no longer carries (history tree, constraints, tolerances, materials, metadata).
+2. **Normalize and inspect.** Establish units, scale, coordinate frame/orientation, and part naming using the kernel skill's inspect/measure commands. Run validity checks: watertight/manifold, boundary/non-manifold edges, shells/mixed bodies, self-intersections, degenerate faces. Record tool/version and whether read-back is geometric or structural-only.
+3. **Write the record.**
+   - Default (informal work, or when no change is being planned yet): a short **source inventory** in the feature directory or conversation: source path/hash, units/frame/naming, key dimensions or bounds, validity summary, tool, read-back mode, and limitations.
+   - Measured baseline data (`<reference-dir>/measurements/<name>-baseline.json`, using `ref/` only when that is the configured reference home; source `measured from model <path>@<hash>`, date, tool, method) only when the values are load-bearing for a change, a formal engineering sheet, or delivery, or when the user asks. Place it in the configured reference directory when one exists; otherwise keep it with the intake record or the repo's notes location. Resolve paths from the tracker/repo convention, with `.scratch/<feature-slug>/` as the local fallback.
+   - Dimensions whose only source is the existing model or its comments are `measured` baseline/regression values, not design derivation; say so.
+4. **Separate as-built from target.** When changing or rebuilding, compare the baseline with references (`ref-intake.md`) and the stated requirements: list deltas, stale/unknown features, conflicts, missing data, and questions. Record whether the goal is reverse engineering, modification, repair, or a rebuild to new requirements. For a simple inventory, note that no target comparison was requested.
+5. **Choose the strategy** with the tradeoffs on the table when the work will change the model:
 
    | Strategy | Use when | Main risk |
    | --- | --- | --- |
@@ -30,12 +33,11 @@ Starting from an existing model (legacy STEP, mesh, scan, or inherited parametri
    | Hybrid | Keep frozen internals; rebuild interfaces/datums/outer shell | Two sources of truth unless interfaces are fixed |
 
    Record the decision and its consequences. Record an ADR when the choice is hard to reverse, surprising, and a real tradeoff. A one-way-door decision (tooling, purchase, production release) needs explicit human approval.
-6. **Hand off.** Provide inputs for the user's next `/engineering-sheet` (baseline dimensions with `measured` provenance, open questions, simplifications); call the Skill tool with `model-design` for governing parameters, datums, and interface seams to introduce; and list baseline checks for `/build-verify` as regression.
+6. **Hand off.** Provide the inventory or baseline, open questions, and simplifications for the next step: a design brief or engineering sheet (tell the user to run `/engineering-sheet`), or build slices (tell the user to run `/build-verify`). Call the Skill tool with `model-design` when governing parameters, datums, or interface seams need to be introduced. List baseline checks for regression when the work changes or verifies the model.
 
 ## Done when
 
 - Source preserved with hash; units, scale, frame, and naming established.
-- Validity, baseline measurements, tool version, read-back mode, and limitations recorded.
-- As-built vs target deltas, conflicts, and gaps listed as open questions.
-- Strategy chosen and recorded; one-way-door decisions approved by a named human where needed.
-- Baseline checks for regression are listed.
+- The record exists: short inventory by default, or measured baseline data when load-bearing; validity, tool version, read-back mode, and limitations recorded.
+- When the work changes the model, as-built vs target deltas, conflicts, and gaps are listed as open questions, and the strategy is chosen and recorded; one-way-door decisions have named human approval where needed.
+- Baseline checks for regression are listed when needed, and the next skill is named for the user.

@@ -7,6 +7,10 @@ description: "Physical verification discipline for modeling: authority by claim 
 
 Geometry passing its kernel checks does not prove the object works. This discipline assigns each physical claim the **right authority** and requires evidence that fits the claim.
 
+## Applies when
+
+Use when a requirement or claim involves physical function beyond geometric validity: strength, stiffness, buckling, fatigue, modal, thermal, flow, life, or motion. Work with no physical claim records `N/A — no physical claim` where physical verification would go; no simulation or test is required.
+
 ## Authority by claim type
 
 | Claim | Primary evidence | Cross-check / gate |
@@ -37,7 +41,8 @@ Every verification-plan row declares its `method` from the report schema (`kerne
 
 ## Done when
 
-- Every physical claim in the sheet has a method, evidence record, assumptions, margin/factor of safety, and cross-check status.
+- When no physical claim exists, `N/A — no physical claim` is recorded and no simulation or test is invented.
+- Every physical claim in the sheet or brief has a method, evidence record, assumptions, margin/factor of safety, and cross-check status.
 - Simulation and prototype evidence include inputs, boundaries, convergence/uncertainty, and correlation/deviations.
 - Unverified assumptions and missing data are in the risk/open-question register; safety-critical claims are gated on qualified human approval.
 - Report `method` values match the sheet verification plan.

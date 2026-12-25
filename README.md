@@ -2,14 +2,14 @@
 
 Agent skills for **the modeling way** (建模之道): a kernel-agnostic skill suite for serious 3D modeling — parts, assemblies, fabrication, scenes, and web assets. Concrete engine commands live in each kernel's own skill; this suite owns the way.
 
-The goal: define what it takes for a 3D model to be seriously advanced. Every modeling skill ships as a triad: **operation spec + executable path + embedded verification obligation**.
+The goal: define what it takes for a 3D model to be seriously advanced, at the depth the work's claim requires. Every modeling skill ships as a triad: **operation spec + executable path + embedded verification obligation scaled to the claim**.
 
 Two iron laws govern the suite:
 
-1. **Authority separation**: validation authority never belongs to the executor. Each claim type has its own authority: a deterministic geometry kernel for geometry, analytic calculation or validated simulation or physical test for physical claims, inspection for produced parts, and a qualified human for safety and trade-offs.
-2. **Closed-loop evidence**: build -> deterministic verifier -> multi-angle PNG renders + machine-readable `report.json` -> review -> adjust. Visual + numeric dual-track evidence precedes any claim of done.
+1. **Authority separation**: validation authority never belongs to the executor. Each claim type has its own authority: a deterministic geometry kernel for geometry, analytic calculation or validated simulation or physical test for physical claims, inspection for produced parts, a human for visual/aesthetic judgement, and a qualified human for safety and trade-offs.
+2. **Closed-loop evidence**: a claim is settled by a loop that can fail on its defect, with evidence proportional to the claim. Informal work may finish at a runnable script, a render review, human acceptance, or an explanation check; formal release claims add a deterministic verifier, profile-required renders, machine-readable `report.json`, review, and read-back.
 
-The full vision, architecture, and conventions live in [AGENTS.md](./AGENTS.md). The bar for new skills is in [SCOPE.md](./SCOPE.md), and the shared vocabulary is in [GLOSSARY.md](./GLOSSARY.md).
+The suite follows one recommended main flow plus composable on-ramps and model-invoked vocabulary; there is no repository mode. The full vision, architecture, and conventions live in [AGENTS.md](./AGENTS.md). The bar for new skills is in [SCOPE.md](./SCOPE.md), and the shared vocabulary is in [GLOSSARY.md](./GLOSSARY.md).
 
 ## Layout
 
@@ -43,18 +43,18 @@ Promoted buckets (`modeling/`, `productivity/`) appear in the top-level README a
 
 ## Modeling skills
 
-- [ask-3d](./docs/modeling/ask-3d.md): route to the right modeling skill or flow.
-- [setup-modeling-skills](./docs/modeling/setup-modeling-skills.md): configure the artifact profile, truth artifact, kernel skill, verifier, `ref/` directory, and project config docs.
-- [ref-intake](./docs/modeling/ref-intake.md): collect, index, extract, and reconcile references into the evidence register.
-- [model-intake](./docs/modeling/model-intake.md): intake existing/legacy/as-built geometry with a measured baseline and rebuild strategy.
-- [engineering-sheet](./docs/modeling/engineering-sheet.md): draft and sign the modeling commitment point with provenance, tolerances, risks, and verification plan.
-- [build-verify](./docs/modeling/build-verify.md): build a slice and drive the verifier loop to PASS with dual-track evidence.
-- [model-review](./docs/modeling/model-review.md): parallel two-axis review — Standards and Sheet.
-- [deliver-model](./docs/modeling/deliver-model.md): package artifacts, evidence, read-back, and one-way-door approvals.
+- [ask-3d](./docs/modeling/ask-3d.md): route to the right modeling skill, on-ramp, or flow step.
+- [setup-modeling-skills](./docs/modeling/setup-modeling-skills.md): optionally record repo context: existing sources and commands, reference locations, formal verification fields when needed, and project config docs.
+- [ref-intake](./docs/modeling/ref-intake.md): pointer-first reference registration: index in place, extract load-bearing values, reconcile conflicts.
+- [model-intake](./docs/modeling/model-intake.md): intake existing/legacy/as-built geometry with a short inventory, optional baseline, and rebuild strategy.
+- [engineering-sheet](./docs/modeling/engineering-sheet.md): commit the target: a short design brief, or a signed or trial-authorized engineering sheet when formal acceptance is needed.
+- [build-verify](./docs/modeling/build-verify.md): build a slice and close its loop: existing commands, renders, and human/script acceptance, or the deterministic verifier for formal claims.
+- [model-review](./docs/modeling/model-review.md): two-axis review — Standards and Sheet; lightweight read-only review without config/sheet.
+- [deliver-model](./docs/modeling/deliver-model.md): package a handoff with files, notes, and limitations; formal release evidence, read-back, and approvals when formal delivery is claimed.
 - [diagnosing-model](./docs/modeling/diagnosing-model.md): tight-loop diagnosis gate for hard modeling failures.
-- [prototype-validation](./docs/modeling/prototype-validation.md): physical validation plan, measurements, correlation, and revision triggers.
+- [prototype-validation](./docs/modeling/prototype-validation.md): physical validation plan, measurements, correlation, and revision triggers when a physical question remains.
 - [improve-model-architecture](./docs/modeling/improve-model-architecture.md): survey deepening opportunities in a model; candidates and decisions, not geometry edits.
-- [model-verification](./docs/modeling/model-verification.md): authority separation, verifier contract, report schema, checks catalog, kernel adapter contract, artifact profiles.
+- [model-verification](./docs/modeling/model-verification.md): formal verification contract: authority separation, verifier loop, report schema, checks catalog, kernel adapter contract, artifact profiles.
 - [model-design](./docs/modeling/model-design.md): design-intent vocabulary — governing parameters, datums, interface seams, rebuild robustness, configurations.
 - [tolerance-stack](./docs/modeling/tolerance-stack.md): critical characteristics, tolerance stack-ups, fits, uncertainty, inspectability.
 - [manufacturing-checks](./docs/modeling/manufacturing-checks.md): process profiles, DFM/DFA checks, deliverable contract, one-way-door approvals.

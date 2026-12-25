@@ -7,6 +7,10 @@ description: "Manufacturing and documentation discipline for modeling: process p
 
 A model is not serious until the intended process and documentation can make it. This skill supplies the **process profile** checks and **deliverable contract** for general 3D modeling, independent of any specific CAD kernel.
 
+## Applies when
+
+Use when a manufacturing process or material is chosen, a producibility question exists, or production deliverables are needed. Concept, teaching, pure render/DCC, web, and other work with no manufacturing process records `N/A — no manufacturing process/context` where a process section would go; no DFM checks are invented. A formal engineering sheet selects mandatory checks only when a process applies.
+
 ## Vocabulary
 
 **Process profile**: the process/material/envelope/capability facts recorded in `docs/agents/modeling.md` that select mandatory DFM/DFA checks. _Avoid_: "shop notes".
@@ -53,6 +57,7 @@ For every deliverable required by the artifact profile:
 
 ## Done when
 
+- When no manufacturing process applies, `N/A — <reason>` is recorded and no process profile or DFM check is invented.
 - The process profile and artifact profile are recorded in `docs/agents/modeling.md`.
 - Every mandatory process check appears in the sheet verification plan with threshold source and method, or is explicitly excluded with a question.
 - The deliverable contract is listed with read-back requirements.

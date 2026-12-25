@@ -1,5 +1,5 @@
 interface:
   display_name: "Setup Modeling Skills"
-  short_description: "Configure truth artifact, verifier, and ref directory for modeling"
+  short_description: "Optionally record repo context, references, and formal verification setup"
 policy:
   allow_implicit_invocation: false

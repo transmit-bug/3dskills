@@ -7,11 +7,15 @@ description: "Tolerance discipline for modeling: critical characteristics, toler
 
 Nominal geometry can pass while the real assembly fails. This discipline makes **critical characteristics** explicit, computes **tolerance stack-ups**, and turns them into inspectable verification thresholds.
 
+## Applies when
+
+Use when the work has a toleranced critical characteristic, fit, clearance, or stack-up. Work with no toleranced characteristic (concept, visual, teaching, scene, or reference-only dimensions) records `N/A — no toleranced characteristic` where the tolerance section would go; do not compute stacks for reference dimensions. A formal engineering sheet pulls this skill only when a CTQ exists.
+
 ## Vocabulary
 
-Use these terms exactly.
+Prefer these terms; the project's established domain vocabulary wins when it is clearer.
 
-**Critical characteristic (CTQ)**: a dimension, fit, or interface whose variation breaks function, safety, fit, or assembly. It links to sheet dimension ids and verification check ids. _Avoid_: "important size".
+**Critical characteristic (CTQ)**: a dimension, fit, or interface whose variation breaks function, safety, fit, or assembly. It links to the sheet/brief dimension ids and verification check ids when they exist. _Avoid_: "important size".
 
 **Datum reference frame**: the datums and coordinate frame a CTQ is measured from; changes to the frame change the stack. _Avoid_: benchmark/origin.
 
@@ -31,8 +35,8 @@ Use these terms exactly.
 
 ## Method
 
-1. **Identify CTQs** from the sheet's requirements, safety, fits, interfaces, motion, and manufacturing constraints. Give each a CTQ id, dimension ids, and check ids.
-2. **Fix the datum reference frame and chain** for each CTQ. List every contributor: nominal, tolerance or uncertainty, distribution/assumption, and provenance (sheet dimension id or `ref/` source).
+1. **Identify CTQs** from the sheet's or brief's requirements, safety, fits, interfaces, motion, and manufacturing constraints. Give each a CTQ id, dimension ids, and check ids.
+2. **Fix the datum reference frame and chain** for each CTQ. List every contributor: nominal, tolerance or uncertainty, distribution/assumption, and provenance (sheet/brief dimension id or indexed reference source).
 3. **Choose the method explicitly**:
    - `worst-case` for safety/legal/single-unit/unknown distributions or when the budget must always hold;
    - `RSS` only when contributions are independent, random, and the distribution/confidence is stated; validate with worst-case where risk is high;
@@ -51,6 +55,7 @@ Use these terms exactly.
 
 ## Done when
 
+- When no toleranced characteristic exists, `N/A — <reason>` is recorded and no stack is invented.
 - Every CTQ has a datum frame, contributor list with sources, method (worst-case/RSS/Monte Carlo), result, margin, and resulting sheet threshold.
 - Thermal/deflection/coating/measurement uncertainty contributors are included or explicitly excluded with justification.
 - Each CTQ has an inspectability method with uncertainty or a recorded limitation.

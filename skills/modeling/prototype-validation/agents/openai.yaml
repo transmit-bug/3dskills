@@ -1,5 +1,5 @@
 interface:
   display_name: "Prototype Validation"
-  short_description: "Physical validation: sample build, measurements, correlation"
+  short_description: "Physical validation when kernel or simulation cannot settle a question"
 policy:
   allow_implicit_invocation: false

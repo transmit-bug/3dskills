@@ -7,7 +7,7 @@ description: "Diagnosis loop for hard modeling failures: invalid or non-manifold
 
 A discipline for hard modeling failures. It refuses to theorise until a **tight red-capable loop** exists. Skip phases only when explicitly justified.
 
-When exploring the workspace, read `docs/agents/modeling.md`, `GLOSSARY.md` (if it exists), the engineering sheet, and ADRs in the area. Cite `ref/` paths rather than pasting confidential customer data.
+When exploring the workspace, read `docs/agents/modeling.md`, `GLOSSARY.md`, the engineering sheet or design brief, and ADRs in the area when they exist. Missing config, sheet, or brief is not a blocker. Cite reference paths rather than pasting confidential customer data.
 
 ## Phase 1: Build a feedback loop
 
@@ -15,14 +15,16 @@ When exploring the workspace, read `docs/agents/modeling.md`, `GLOSSARY.md` (if 
 
 Spend disproportionate effort here. Ways to construct one, in roughly this order:
 
-1. **Verifier fixture**: run the existing verifier with `--model`, `--out-dir`, `--report` overrides against a minimal seeded fixture or the failing source.
-2. **Targeted kernel query/check**: a single measurement, validity, contact, or clearance query added as a temporary check (keep it if it becomes the regression).
+1. **Existing failing command or script**: run the project's own build, export, regenerate, or check command against the failing source.
+2. **Render/visual diff**: render the failing case beside the target or last good render; the difference is the signal.
 3. **Minimal slice/source**: a one-feature, one-part, or one-component copy that still fails the same way.
-4. **Differential loop**: old version vs new version, target vs as-built baseline, sheet value vs actual, or two parameter settings diffed on the same measurement.
-5. **Read-back loop**: export the artifact and inspect it independently; a failure that disappears on export points at export/tessellation/units/frame.
-6. **Cross-section / measurement probe**: cut, section, mass-property, or numeric probe at the reported location; use coordinates from the report when present.
-7. **Physical/hardware loop**: print or measure a small coupon and feed the measured deviation back; keep printer/material/orientation fixed. For a human-measured step, use a scripted prompt so the result comes back parseable.
-8. **Bisection harness**: if the failure appeared between two known-good revisions/parameters, automate "run at state X, check, repeat".
+4. **Targeted kernel query or small script**: a single measurement, validity, contact, or clearance query added as a temporary check (keep it if it becomes the regression).
+5. **Verifier fixture**: when a project verifier exists, run it with `--model`, `--out-dir`, `--report` overrides against a minimal seeded fixture or the failing source. If it has no overrides, run it on a copy so green evidence stays untouched.
+6. **Differential loop**: old version vs new version, target vs as-built baseline, sheet value vs actual, or two parameter settings diffed on the same measurement.
+7. **Read-back loop**: export the artifact and inspect it independently; a failure that disappears on export points at export/tessellation/units/frame.
+8. **Cross-section / measurement probe**: cut, section, mass-property, or numeric probe at the reported location; use coordinates from the report when present.
+9. **Physical/hardware loop**: print or measure a small coupon and feed the measured deviation back; keep printer/material/orientation fixed. For a human-measured step, use a scripted prompt so the result comes back parseable.
+10. **Bisection harness**: if the failure appeared between two known-good revisions/parameters, automate "run at state X, check, repeat".
 
 ### Tighten the loop
 
@@ -78,7 +80,7 @@ Preferred probes:
 1. Kernel measurement at the reported location (coordinates, pair, feature id).
 2. Isolate one part/feature or replace it with the simplest known-good primitive.
 3. Audit units, coordinate frame, datum origin, and source-vs-export identity.
-4. Compare against `ref/` extraction values and the sheet's provenance.
+4. Compare against reference extraction values and the sheet's or brief's provenance.
 5. Check kernel adapter capability/limitations before blaming the model (unsupported check, pair-only location, faceted rounding, nested-pair quirk).
 
 Tag temporary debug evidence/artifacts with a unique prefix, e.g. `[DEBUG-a4f2]`, or isolate them in a dedicated diagnosis directory under the feature folder. Cleanup is then one grep or directory removal; a path prefix is sufficient, the bracket form is optional.
@@ -90,9 +92,9 @@ If a correct verifier check or fixture seam exists:
 1. Turn the minimised repro into a failing check or fixture at that seam and watch it fail for the right reason.
 2. Apply the fix to the model source/parameters.
 3. Watch the check pass; re-run the original (un-minimised) scenario.
-4. Make the check permanent in the verification plan with its threshold source, or keep the fixture under a marked fixtures path.
+4. Record the regression where it belongs: in a formal verification plan, add the check with its threshold source; otherwise keep a regression script, fixture, or task note recording the command and the observation that must fail. Do not invent a verifier or threshold.
 
-If no correct seam exists, say so; record the gap as a finding. Restoring a value or feature that the sheet already specifies needs no sheet revision; changing a dimension, tolerance, interface, or verification threshold does — it requires an **engineering sheet revision** with the user's approval. If the root cause is a kernel limitation or reference contradiction, record it as a `limitation`/open question and fix it in the kernel skill or reference evidence—not by hacking the model.
+If no correct seam exists, say so; record the gap as a finding. Restoring a value or feature that the engineering sheet already specifies needs no sheet revision; changing a dimension, tolerance, interface, or verification threshold in a signed sheet requires an **engineering sheet revision** with the user's approval. In informal work, record the changed decision in the brief or task note. If the root cause is a kernel limitation or reference contradiction, record it as a `limitation`/open question and fix it in the kernel skill or reference evidence—not by hacking the model.
 
 ## Phase 6: Cleanup
 
@@ -102,7 +104,7 @@ Required before declaring done:
 - [ ] The regression check or marked fixture proves the fix (green on the fixed source; red fixture still red on the seeded defect)
 - [ ] All temporary probes/debug artifacts removed or moved out of deliverables; intentionally red fixtures remain labelled
 - [ ] Root cause and evidence path recorded in the ticket/sheet/delivery record
-- [ ] Sheet revision recorded if a design value/threshold changed (not when restoring a value the sheet already specified)
+- [ ] Sheet revision recorded if a design value/threshold changed in a signed sheet; informal work records the changed decision in the brief or task note (restoring a value the sheet already specifies needs neither)
 
 ## Done when
 

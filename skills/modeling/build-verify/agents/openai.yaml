@@ -1,5 +1,5 @@
 interface:
   display_name: "Build and Verify"
-  short_description: "Build a modeling slice and drive the verifier loop to PASS"
+  short_description: "Build a slice and close its loop: task acceptance or verifier PASS"
 policy:
   allow_implicit_invocation: false

@@ -1,8 +1,8 @@
 # Artifact Profiles
 
-An **artifact profile** names what kind of 3D output the workspace produces and therefore which checks, evidence, and deliverable read-back are mandatory. It is recorded in `docs/agents/modeling.md` by `setup-modeling-skills`.
+An **artifact profile** names what kind of 3D output a formal verification or release claim covers and therefore which checks, evidence, and deliverable read-back are mandatory. It is recorded in `docs/agents/modeling.md` when formal verification is set up.
 
-The base contract in `REPORT-FORMAT.md`, `CHECKS.md`, and `KERNEL-ADAPTER.md` always applies. A profile adds required checks and deliverable contracts on top. A workspace may combine profiles (for example a mechanical assembly whose housing is printed), but each deliverable must name its profile.
+Profiles apply to formal verification and release claims; informal modeling does not need a profile. The base contract in `REPORT-FORMAT.md`, `CHECKS.md`, and `KERNEL-ADAPTER.md` applies when a profile is used, and a profile adds required checks and deliverable contracts on top. A workspace may combine profiles (for example a mechanical assembly whose housing is printed), but each formal deliverable must name its profile.
 
 | Profile | Typical consumer | Required evidence beyond the base contract | Deliverable / read-back |
 | --- | --- | --- | --- |

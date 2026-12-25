@@ -1,90 +1,67 @@
 ---
 name: setup-modeling-skills
-description: "Configure this repo for the modeling skills: truth artifact, kernel skill, verifier, references, units, and tolerances."
+description: "Record this repo's modeling context: existing sources and commands, references, optional formal verification fields, and project config docs."
 disable-model-invocation: true
 ---
 
 # Setup Modeling Skills
 
-Scaffold the per-repo configuration that the modeling skills assume:
+Record the per-repo context that helps modeling skills work well. Setup is optional: a repo can model without it, and informal work needs only the existing source and commands.
 
-- **Truth artifact**: the durable output the build leaves behind (STEP, STL/3MF, `.blend`, web scene, drawing), and the kernel skill that produces and verifies it.
-- **Verifier**: the single deterministic command that adjudicates PASS/FAIL and emits the machine-readable report plus renders.
-- **Reference inputs**: the `ref/` directory holding the specs, drawings, datasheets, standards, measured data, and reference images the model is built against.
-- **Units, tolerances, and manufacturing context**: defaults recorded once for the repo.
-- **Project config docs**: issue tracker, triage label vocabulary, and domain docs under `docs/agents/` so every skill knows where issues and domain documents live.
+- **Existing context**: model source(s) and outputs, build/check/regenerate commands, existing verification, reference locations, units, kernel tools.
+- **Formal verification fields** (only when the work needs formal acceptance): truth artifact, artifact profile, deterministic verifier, report/renders paths, tolerances, deliverable contract, process/material.
+- **Project config docs** (optional): issue tracker, triage labels, and domain docs under `docs/agents/`.
 
-This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write. When running without an interactive user (automation, trial), apply the defaults and record them in the config.
+This is a prompt-driven skill, not a deterministic script.
+
+## Confirmation gate
+
+Survey the repo, present what you found and what you propose to write, and wait for explicit user confirmation before writing anything. If no interactive user is available or the user has not answered, stop at the presentation and write nothing. Proceed without confirmation only when the user explicitly authorized defaults or automation; record that authorization and the defaults applied in the config and in your message.
 
 ## Process
 
-### 1. Explore
+### 1. Survey
 
 Read what exists; don't assume:
 
 - Model sources and outputs: parametric scripts, CAD files, renders, drawings, `output/` directories, existing build/regenerate scripts, BOMs, export settings.
-- Consumer intent: artifact profile (read [PROFILES.md](../model-verification/PROFILES.md)), process/material, tolerance standard (ISO/ASME/other), coordinate frame/datum convention, criticality/safety sign-off, and deliverable contract.
-- Kernel skills and tools on the machine: an installed kernel skill (for example under `.agents/skills/`), a kernel CLI on PATH, project converters. The kernel's own skill owns concrete commands; look for it instead of embedding commands here.
-- `ref/` (or a reference folder under another name), `docs/agents/modeling.md`, `GLOSSARY.md`, `docs/adr/`.
+- Consumer intent: teaching, concept, scene/visual asset, mechanical delivery, or other; whether the work needs formal acceptance; artifact profile when formal (read [PROFILES.md](../model-verification/PROFILES.md)).
+- Kernel skills and tools on the machine: an installed kernel skill, a kernel CLI on PATH, project converters. The kernel's own skill owns concrete commands; look for it instead of embedding commands here.
+- References: existing homes such as `knowledge/`, `docs/`, `ref/`, README, URLs; do not assume a `ref/` directory must exist.
 - Existing verification: `verify.sh`, `regen.sh`, test/check scripts, git hooks, CI.
-- Project config docs: `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, `docs/agents/domain.md`; git remote, `gh`/`glab` availability, and monorepo signals. Missing config docs are scaffolded in step 5 with local-markdown defaults.
+- Project config docs: `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, `docs/agents/domain.md`; git remote and `gh`/`glab` availability.
 
-### 2. Choose the truth artifact and kernel
+### 2. Record the shared context
 
-Choose the artifact the downstream consumer needs first; the kernel skill follows it:
+After confirmation, write `docs/agents/modeling.md` using the seed in [modeling.md](./modeling.md). Record only what exists or the user chose:
 
-| Truth artifact | Kernel shape |
-| --- | --- |
-| STEP / B-rep | parametric B-rep kernel skill with analytic queries and STEP export |
-| STL / 3MF for printing or mesh exchange | mesh kernel skill with watertight, wall-thickness, overhang, and envelope checks |
-| `.blend` editable scene | headless DCC kernel skill for geometry checks, renders, and export reads |
-| Web scene (GLB / glTF / WebGL) | scene build skill with bounds, collision, and render checks |
-| Engineering drawing | drawing export skill with dimension and tolerance checks |
+- Existing model source(s), build/regenerate command, existing check/verify command, reference locations and how they are indexed, units, and any kernel/tool version.
+- In informal work, leave formal-only fields out or mark them `not-applicable`; do not invent tolerances, processes, deliverables, or a verifier.
+- If references live in `knowledge/`, `docs/`, or another repo home, index them there; create a reference directory only when the repo lacks one and the user wants one.
 
-Choose the **artifact profile** from [PROFILES.md](../model-verification/PROFILES.md) that matches the consumer's truth artifact (mechanical part/assembly, additive print, sheet metal, injection-molded, DCC scene, web asset). Propose the artifact, profile, and kernel skill with a one-line reason. Match an existing project source when one already owns the model, so the verifier checks the real pipeline rather than a parallel rewrite. If no kernel skill exists, ask the user to install or name one.
+### 3. Formal verification fields (only when needed)
 
-### 3. Create the reference directory
+When the user wants formal acceptance, manufacturing delivery, safety/regulatory work, or deterministic PASS evidence:
 
-Default to `ref/` at the repo root; allow a configured path if the repo already keeps references elsewhere. Create the directory, subdirectories, and `ref/README.md` using the layout and index columns in [modeling.md](./modeling.md); that seed is the single source for bucket names and columns. Flat files are allowed. `ref/` files are **immutable primary sources**: skills read and cite them; derived extracts and generated outputs never overwrite them. Record the authority ordering (which source wins when references conflict) in `ref/README.md`. When existing reference files need to be brought into `ref/` to make the workspace self-contained, copy them into the mapped subdirectories and record the mapping in `ref/README.md` (original path in Source); leave the originals untouched. Do not move or delete user files. For messy, conflicting, or binary references, point the user to `/ref-intake`; for existing geometry, `/model-intake`.
+- Choose the truth artifact and kernel skill that produce it; choose the artifact profile from [PROFILES.md](../model-verification/PROFILES.md) and record it. If no kernel skill exists, ask the user to install or name one.
+- Record the units, tolerance policy, process/material context, deliverable contract, report/renders paths, and reference locations in `docs/agents/modeling.md`.
+- Reuse an existing verify command if it can adjudicate the profile checks, emit a report and renders, exit nonzero on failure, and accept overrides (or documented equivalents). Otherwise call the Skill tool with `model-verification` and build the project verifier following its report/check/profile/adapter rules. The kernel's own exit code is not the verdict.
+- Prove the loop is live: run the verifier on the existing source or a small placeholder, confirm the report parses and renders exist, break one check on a scratch copy using the override arguments so green output is untouched, confirm red, restore, and confirm the default run stays PASS. Provisional checks from setup use `provisional: setup`; the engineering sheet later aligns ids and thresholds.
+- Never create a second verifier when an existing one covers the job.
 
-### 4. Write the modeling config
+### 4. Project config docs (optional)
 
-Use the seed in [modeling.md](./modeling.md) to write `docs/agents/modeling.md`. Fill in:
+After confirmation, write missing docs only when the repo's workflow needs tracked work or the user asks:
 
-- Scope and artifact profile, unit system and coordinate-frame/datum convention, tolerance standard, criticality/safety sign-off requirement, process/material.
-- Truth artifact(s) and kind, kernel skill/adapter name and version, verifier command, deliverable contract (drawing/BOM/export settings/read-back).
-- Report path and renders directory.
-- Default units, tolerance policy (including read-back allowance for faceted/mesh kernels), manufacturing context (process, build envelope, material).
-- Reference directory path and index columns (including Authority).
-- Regenerate/build command and verifier CLI override support.
+- Issue tracker → `docs/agents/issue-tracker.md` from [templates/issue-tracker-local.md](./templates/issue-tracker-local.md) (default when there is no remote), [templates/issue-tracker-github.md](./templates/issue-tracker-github.md), or [templates/issue-tracker-gitlab.md](./templates/issue-tracker-gitlab.md) (only with a reachable remote).
+- Triage labels → `docs/agents/triage-labels.md` from [templates/triage-labels.md](./templates/triage-labels.md).
+- Domain docs → `docs/agents/domain.md` from [templates/domain.md](./templates/domain.md). Leave `GLOSSARY.md` and ADRs to be created lazily by `domain-modeling`.
+- Keep existing files and user edits. If the user wants no tracker files, skip them; local markdown under `.scratch/<feature-slug>/` remains the fallback.
+- If `AGENTS.md` or `CLAUDE.md` exists (edit the existing one; do not create both), point its `## Agent skills` block at the docs that exist.
 
-### 5. Scaffold project config docs
+## Done when
 
-Write the per-repo config docs that skills read when absent; keep existing files and user edits.
-
-- **Issue tracker** → `docs/agents/issue-tracker.md`. If missing, use [templates/issue-tracker-local.md](./templates/issue-tracker-local.md) (default when there is no remote), [templates/issue-tracker-github.md](./templates/issue-tracker-github.md), [templates/issue-tracker-gitlab.md](./templates/issue-tracker-gitlab.md), or the user's one-paragraph workflow. GitHub/GitLab requires a reachable project remote (`gh repo view` / `glab repo view`); otherwise use local markdown.
-- **Triage labels** → `docs/agents/triage-labels.md` from [templates/triage-labels.md](./templates/triage-labels.md). Use the five canonical role strings; accept user overrides for an existing tracker vocabulary.
-- **Domain docs** → `docs/agents/domain.md` from [templates/domain.md](./templates/domain.md). Default single-context (`GLOSSARY.md` at the root + `docs/adr/`); use multi-context only when monorepo signals exist (`pnpm-workspace.yaml`, `workspaces` in `package.json`, populated `packages/*`). Leave `GLOSSARY.md` and ADRs to be created lazily by `domain-modeling`.
-- **Agent guide pointer**: if `AGENTS.md` or `CLAUDE.md` exists (edit the existing one; do not create both), keep its `## Agent skills` block pointing at `docs/agents/modeling.md`, `issue-tracker.md`, `triage-labels.md`, and `domain.md`.
-
-### 6. Scaffold the verifier
-
-Call the Skill tool with `model-verification` and follow its `REPORT-FORMAT.md`, `CHECKS.md`, `PROFILES.md`, and [KERNEL-ADAPTER.md](../model-verification/KERNEL-ADAPTER.md). Get concrete kernel commands from the kernel's own skill or CLI help, never from this modeling skill. Create the project verifier script named in `modeling.md`. It must:
-
-- Run the kernel headless from the model source.
-- Emit the machine-readable report and the render evidence.
-- Exit nonzero on FAIL, with check messages written for a model to act on.
-- Accept `--model`, `--out-dir`, and `--report` overrides (or documented equivalents) so fixture runs never overwrite green evidence.
-- Record its capability table and limitations (native / derivable / manual / unsupported checks, precision, location availability, read-back mode) in the project verifier notes or config, covering the selected artifact profile's checks.
-
-The kernel's own exit code is not the verdict; the verifier parses explicit checks into the report and sets the exit code from them.
-
-### 7. Prove the loop is live
-
-Run the verifier on the existing model or a small placeholder source. Confirm the report parses and the renders exist. Then break one check on a scratch copy (wrong dimension, missing part, thin wall, or clearance below budget) using the `--model`/`--out-dir`/`--report` overrides, confirm the verifier goes red without touching the green output, restore or leave the fixture outside the green paths, and confirm the default run stays PASS. Never commit a broken default source.
-
-Proving the loop only needs provisional check ids/thresholds; mark any baseline-derived setup rule as `provisional: setup` in the verifier and record it as provisional. Final check ids, thresholds, and `threshold_source` values come from the `/engineering-sheet`; after the sheet is signed (or trial-authorized with pending sign-off), rename/align the verifier checks to the sheet's verification plan and rerun. (If no sheet exists yet, the sheet step later commits and aligns them.)
-
-### 8. Done
-
-Done when `docs/agents/modeling.md`, the reference directory and its index, and the project config docs (`docs/agents/issue-tracker.md`, `triage-labels.md`, `domain.md`) exist, and the verifier has been observed producing a report plus renders (red then green). Tell the user setup is complete, list the files written, and point them to `/engineering-sheet` as the next step.
+- The user confirmed the writes (or explicitly authorized defaults/automation, recorded), and `docs/agents/modeling.md` records the shared context: existing sources, build/check commands, reference locations, and units; formal fields are filled only when formal verification is needed.
+- If formal verification was requested, a reused or created verifier has produced a report and renders, went red on a seeded defect without overwriting green evidence, and passes on the default source; its profile and limitations are recorded.
+- Project config docs were written only when the workflow needed them; reference files were not copied or reorganized without a reason.
+- The user is told what was written and the next skill for their situation (`/engineering-sheet` for a brief or formal sheet, `/build-verify` to start building, or `/ask-3d`).
