@@ -1,0 +1,22 @@
+{
+  "name": "3dskills",
+  "owner": {
+    "name": "3dskills maintainers"
+  },
+  "description": "Agent skills for serious 3D modeling, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "3dskills",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Agent skills for serious 3D modeling: verification-first CAD, closed-loop evidence, and the modeling way.",
+      "category": "modeling",
+      "keywords": [
+        "3d",
+        "modeling",
+        "cad",
+        "skills"
+      ]
+    }
+  ]
+}

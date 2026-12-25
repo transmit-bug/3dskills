@@ -1,0 +1,5 @@
+interface:
+  display_name: "Model Intake"
+  short_description: "Baseline and strategy for existing or legacy models"
+policy:
+  allow_implicit_invocation: false

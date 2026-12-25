@@ -1,0 +1,5 @@
+interface:
+  display_name: "Engineering Sheet"
+  short_description: "Draft and sign the modeling commitment point"
+policy:
+  allow_implicit_invocation: false

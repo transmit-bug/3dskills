@@ -1,0 +1,3 @@
+interface:
+  display_name: "Manufacturing Checks"
+  short_description: "Process profiles, DFM/DFA checks, and deliverable contracts"

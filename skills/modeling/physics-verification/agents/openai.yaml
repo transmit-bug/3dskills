@@ -1,0 +1,3 @@
+interface:
+  display_name: "Physics Verification"
+  short_description: "Physical claims: analytic, simulation, test, inspection evidence"

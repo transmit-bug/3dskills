@@ -1,0 +1,11 @@
+node_modules
+.claude
+.scratch
+.agents/skills/
+
+# Override global ignores that treat agent docs as local-only.
+!AGENTS.md
+!GLOSSARY.md
+!GLOSSARY-MAP.md
+!docs/agents/
+!docs/agents/**

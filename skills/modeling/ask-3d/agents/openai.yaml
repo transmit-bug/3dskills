@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ask 3D"
+  short_description: "Route to the right modeling skill or flow"
+policy:
+  allow_implicit_invocation: false

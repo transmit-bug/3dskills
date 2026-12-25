@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prototype Validation"
+  short_description: "Physical validation: sample build, measurements, correlation"
+policy:
+  allow_implicit_invocation: false

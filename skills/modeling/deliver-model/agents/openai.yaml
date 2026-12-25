@@ -1,0 +1,5 @@
+interface:
+  display_name: "Deliver Model"
+  short_description: "Package verified artifacts, evidence, read-back, and approvals"
+policy:
+  allow_implicit_invocation: false

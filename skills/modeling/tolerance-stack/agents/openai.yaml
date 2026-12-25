@@ -1,0 +1,3 @@
+interface:
+  display_name: "Tolerance Stack"
+  short_description: "Critical characteristics, stack-ups, fits, and inspectability"

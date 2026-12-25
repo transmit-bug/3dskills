@@ -1,0 +1,3 @@
+interface:
+  display_name: "Diagnosing Model"
+  short_description: "Tight-loop diagnosis for hard modeling failures"

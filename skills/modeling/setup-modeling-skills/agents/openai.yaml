@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Modeling Skills"
+  short_description: "Configure truth artifact, verifier, and ref directory for modeling"
+policy:
+  allow_implicit_invocation: false
